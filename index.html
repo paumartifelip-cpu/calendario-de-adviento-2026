@@ -325,6 +325,32 @@
     <button type="button" id="cupon-sonido" class="gala-sonido">🔊 Sonido</button>
   </dialog>
 
+  <dialog id="hackathon" class="hack" aria-labelledby="hack-h">
+    <div class="hack-previo" aria-hidden="true">
+      <p class="hack-linea uno">&gt; comprobando tu constancia…</p>
+      <p class="hack-linea dos">&gt; contando puertas abiertas…</p>
+      <div class="hack-cuadros"><span style="animation-delay:4.20s">1</span><span style="animation-delay:4.45s">2</span><span style="animation-delay:4.70s">3</span><span style="animation-delay:4.95s">4</span><span style="animation-delay:5.20s">5</span><span style="animation-delay:5.45s">6</span><span style="animation-delay:5.70s">7</span><span style="animation-delay:5.95s">8</span><span style="animation-delay:6.20s">9</span><span style="animation-delay:6.45s">10</span><span style="animation-delay:6.70s">11</span><span style="animation-delay:6.95s">12</span><span style="animation-delay:7.20s">13</span><span style="animation-delay:7.45s">14</span><span style="animation-delay:7.70s">15</span><span style="animation-delay:7.95s">16</span><span style="animation-delay:8.20s">17</span><span style="animation-delay:8.45s">18</span><span style="animation-delay:8.70s">19</span><span style="animation-delay:8.95s">20</span><span style="animation-delay:9.20s">21</span><span style="animation-delay:9.45s">22</span><span style="animation-delay:9.70s">23</span><span style="animation-delay:9.95s">24</span></div>
+      <p class="hack-linea tres">&gt; 24 de 24 completadas ✓</p>
+    </div>
+    <p class="hack-concedido" aria-hidden="true">ACCESO<br>CONCEDIDO</p>
+    <div class="hack-destello" aria-hidden="true"></div>
+    <div class="hack-escena">
+      <div class="hack-billete">
+        <p class="hack-arriba">★ Billete directo ★</p>
+        <h2 id="hack-h">Hackathon de IA</h2>
+        <p class="hack-gratis">Acceso directo y gratuito</p>
+        <p class="hack-sello">24 / 24 puertas</p>
+        <p id="hack-codigo" class="hack-codigo"></p>
+      </div>
+      <p class="hack-merito">Solo lo consiguen quienes abren las 24 puertas</p>
+      <p class="hack-final">🚀 ¡Te lo has ganado! 🚀</p>
+      <div class="gala-acciones"><button type="button" id="hack-seguir" hidden>Continuar</button></div>
+    </div>
+    <canvas id="hack-lienzo" aria-hidden="true"></canvas>
+    <button type="button" id="hack-sonido" class="gala-sonido">🔊 Sonido</button>
+    <button type="button" id="hack-saltar" class="gala-saltar" hidden>Saltar animación</button>
+  </dialog>
+
   <script src="sonido.js"></script>
   <script src="billete.js"></script>
   <script src="plata.js"></script>
@@ -333,6 +359,7 @@
   <script src="regalo.js"></script>
   <script src="rumbo.js"></script>
   <script src="cupon.js"></script>
+  <script src="hackathon.js"></script>
   <script src="calendario.js"></script>
 </body>
 </html>

@@ -337,6 +337,8 @@
         // Al volver a abrir la puerta no se repite: el cupón queda dentro de la sorpresa.
         await celebrarCupon(datos.cupon.codigo, () => textoCaducidad(datos.cupon.caduca));
       }
+      // El servidor solo envía este premio a quien tiene las 24 puertas abiertas.
+      if (esNueva && datos.premio_final) await celebrarHackathon(codigoHackathon(datos.premio_final));
       mostrarSorpresa(dia, datos);
     } catch (error) {
       if (error.message === "dia_bloqueado") avisar("Esta puerta todavía no se puede abrir");
@@ -432,6 +434,8 @@
     ventana.showModal();
   }
 
+  const codigoHackathon = (premio) => premio.codigo_hackathon || (vistaPrevia ? "HACK-DEMO-NO-VALIDO" : "");
+
   function mostrarPremio(premio) {
     const caja = $("premio");
     caja.hidden = !premio;
@@ -439,6 +443,9 @@
     if (!premio) return;
     caja.append(crear("p", { className: "premio-marca", textContent: "🏆 Premio final" }));
     caja.append(crear("h3", { textContent: premio.titulo }));
+    if (codigoHackathon(premio)) {
+      caja.append(crear("p", { className: "premio-codigo", textContent: codigoHackathon(premio) }));
+    }
     if (premio.texto) caja.append(crear("p", { textContent: premio.texto }));
     if (premio.enlace_url) {
       caja.append(crear("a", {

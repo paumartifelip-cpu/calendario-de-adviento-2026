@@ -129,8 +129,11 @@ h1 {
 .bloqueada { background: rgba(122, 52, 30, .38); cursor: default; }
 .bloqueada .numero { opacity: .6; }
 
-.perdida { background: transparent; border-style: dashed; border-color: rgba(250, 243, 232, .25); cursor: default; }
-.perdida .numero { opacity: .3; text-decoration: line-through; }
+/* No se abrió a tiempo: bloqueada para siempre, con candado */
+.perdida { background: rgba(61, 28, 18, .72); border-color: rgba(61, 28, 18, .9); cursor: not-allowed; }
+.perdida .numero { opacity: .38; }
+.perdida .marca { font-size: 1.15rem; bottom: 10%; }
+.perdida .marca::after { content: "🔒"; }
 .perdida::before { display: none; }
 
 .disponible { background: var(--crema); border-color: var(--oro); color: var(--tinta); }
@@ -143,8 +146,9 @@ h1 {
   animation: brillo 2.8s ease-in-out infinite;
 }
 
-.abierta { background: transparent; border-color: var(--oro); color: var(--oro); }
-.abierta .marca::after { content: "✓"; }
+/* Ya abierta: queda cerrada con su color. Sin premio, crema; con premio, el color del premio. */
+.abierta { background: var(--crema); border: 2px solid var(--oro); color: var(--tinta); }
+.abierta .marca::after { content: "✓"; color: var(--pino); }
 
 .puerta:not(.bloqueada, .perdida):hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(61, 28, 18, .3); }
 .puerta:focus-visible { outline: 2px solid var(--oro); outline-offset: 3px; }
@@ -911,12 +915,50 @@ dialog.cupon[open] { animation: gala-fondo .5s both; }
 @keyframes cupon-mecer { 30% { transform: rotateY(7deg) rotateX(4deg) translateY(-6px); } 70% { transform: rotateY(-7deg) rotateX(-3deg) translateY(4px); } }
 @keyframes cupon-romper { to { opacity: 0; transform: scale(1.5) rotate(9deg); visibility: hidden; } }
 
+/* Billete del Hackathon (~22 s) */
+.premio-codigo { padding: 4px 16px; border: 2px dashed var(--terracota); border-radius: 8px; font: 700 1.1rem ui-monospace, Menlo, monospace; letter-spacing: .1em; }
+dialog.hack { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; overflow: hidden; background: radial-gradient(ellipse at 50% 55%, #0b2b2a, #04100f 60%, #010505); color: #eafff5; font-family: var(--texto); }
+dialog.hack[open] { animation: gala-fondo .5s both; }
+.hack > * { position: absolute; }
+#hack-lienzo { inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+.hack > .hack-previo { inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: min(2.4vh, 20px); padding: 16px; animation: hack-fuera .5s 11.3s forwards; }
+.hack-linea { font: 500 clamp(.95rem, 4.2vw, 1.5rem) ui-monospace, Menlo, monospace; color: #34f5a4; text-shadow: 0 0 14px rgba(52, 245, 164, .8); white-space: nowrap; overflow: hidden; }
+.hack-linea.uno { animation: hack-escribir 1.4s .5s steps(30, end) both; }
+.hack-linea.dos { animation: hack-escribir 1.4s 2.4s steps(30, end) both; }
+.hack-linea.tres { animation: hack-escribir .9s 10.4s steps(26, end) both; }
+.hack-cuadros { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; width: min(380px, 84vw, 52vh); }
+.hack-cuadros span { display: grid; place-items: center; aspect-ratio: 1; border: 1px solid #34f5a4; border-radius: 8px; background: #34f5a4; color: #03130d; font: 700 clamp(.8rem, 3.4vw, 1.1rem) ui-monospace, Menlo, monospace; box-shadow: 0 0 16px rgba(52, 245, 164, .75); animation: hack-encender .35s both; }
+.hack-concedido { inset: 0; z-index: 3; display: grid; place-content: center; text-align: center; opacity: 0; color: #34f5a4; font: 700 clamp(2.6rem, min(14vw, 17vh), 9rem)/1 var(--texto); letter-spacing: -.02em; text-shadow: 0 0 30px #34f5a4, 5px 0 0 rgba(167, 139, 250, .8), -5px 0 0 rgba(34, 211, 238, .8); animation: hack-concedido 1.4s 12.3s both; }
+.hack-destello { inset: 0; z-index: 4; opacity: 0; background: radial-gradient(circle, #fff 0%, #8fffd2 40%, transparent 78%); animation: gala-destello 1.1s 13.45s both; }
+.hack-escena { inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: min(2.2vh, 18px); padding: 14px 16px; text-align: center; perspective: 1200px; }
+.hack-billete {
+  width: min(740px, 94vw, 128vh); padding: min(4.5vh, 40px) clamp(16px, 4vw, 40px); border: 3px solid transparent; border-radius: 22px;
+  background: linear-gradient(160deg, #0a1f2b, #101033) padding-box, linear-gradient(115deg, #34f5a4, #22d3ee, #a78bfa, #34f5a4) border-box;
+  background-size: auto, 250% 100%;
+  box-shadow: 0 0 40px 6px rgba(52, 245, 164, .55), 0 0 130px 36px rgba(167, 139, 250, .35);
+  animation: hack-entrada 2s 13.5s cubic-bezier(.15, .85, .25, 1.1) both, destello 2.4s linear infinite alternate, plata-mecer 5s 16s ease-in-out infinite;
+}
+.hack-arriba { color: #facc15; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; font-size: clamp(.65rem, 2.6vw, .95rem); }
+.hack h2 { margin: .12em 0; font-family: var(--texto); font-weight: 700; text-transform: uppercase; letter-spacing: -.01em; font-size: clamp(2.3rem, min(10.5vw, 11vh), 5.6rem); line-height: 1.02; text-shadow: 0 0 24px rgba(34, 211, 238, .9); animation: gala-golpe .8s 15.4s cubic-bezier(.2, 1.4, .4, 1) both; }
+.hack-gratis { color: #8fffd2; font-weight: 500; font-size: clamp(.95rem, min(4.4vw, 3vh), 1.5rem); animation: gala-subir .7s 16.4s both; }
+.hack-sello { display: inline-block; margin-top: min(2vh, 16px); padding: 3px 16px; border: 3px solid #facc15; border-radius: 10px; color: #facc15; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; rotate: -5deg; font-size: clamp(.9rem, 4vw, 1.35rem); animation: gala-golpe .6s 17.6s cubic-bezier(.2, 1.5, .4, 1) both; }
+.hack-codigo { margin-top: min(2vh, 16px); font: 700 clamp(1.1rem, min(6vw, 4.4vh), 2.2rem) ui-monospace, Menlo, monospace; letter-spacing: .1em; overflow-wrap: anywhere; animation: gala-golpe .6s 18.2s both; }
+.hack-merito { color: #b7d9cc; font-size: clamp(.78rem, min(3.4vw, 2.2vh), 1rem); animation: gala-subir .7s 19s both; }
+.hack-final { font-family: var(--titulo); font-weight: 600; font-size: clamp(1.6rem, min(7.4vw, 5.4vh), 3rem); animation: gala-golpe .8s 19.8s cubic-bezier(.2, 1.4, .4, 1) both; }
+.hack .gala-acciones button { background: linear-gradient(115deg, #34f5a4, #22d3ee); color: #03130d; }
+.hack .gala-sonido, .hack .gala-saltar { z-index: 6; color: #eafff5; border-color: rgba(143, 255, 210, .55); }
+@keyframes hack-escribir { from { max-width: 0; opacity: 0; } 2% { opacity: 1; } to { max-width: 100%; opacity: 1; } }
+@keyframes hack-encender { from { opacity: .22; background: transparent; color: #34f5a4; box-shadow: none; transform: scale(.86); } 60% { transform: scale(1.18); } }
+@keyframes hack-fuera { to { opacity: 0; transform: scale(1.3); visibility: hidden; } }
+@keyframes hack-concedido { 0% { opacity: 0; transform: scale(3); } 14% { opacity: 1; transform: scale(1); } 20% { transform: translateX(-12px); } 26% { transform: translateX(10px); } 32% { transform: none; } 78% { opacity: 1; } 100% { opacity: 0; transform: scale(.7); } }
+@keyframes hack-entrada { from { opacity: 0; transform: scale(.05) rotateX(900deg); } 20% { opacity: 1; } to { opacity: 1; transform: none; } }
+
 /* En las celebraciones, los efectos decorativos nunca deben bloquear un clic:
    aunque se vuelvan transparentes, siguen ocupando su sitio. */
 .gala [aria-hidden="true"], .plata [aria-hidden="true"], .foco [aria-hidden="true"],
-.curso [aria-hidden="true"], .regalo [aria-hidden="true"], .rumbo [aria-hidden="true"], .cupon [aria-hidden="true"],
+.curso [aria-hidden="true"], .regalo [aria-hidden="true"], .rumbo [aria-hidden="true"], .cupon [aria-hidden="true"], .hack [aria-hidden="true"],
 .gala [aria-hidden="true"] *, .plata [aria-hidden="true"] *, .foco [aria-hidden="true"] *,
-.curso [aria-hidden="true"] *, .regalo [aria-hidden="true"] *, .rumbo [aria-hidden="true"] *, .cupon [aria-hidden="true"] * { pointer-events: none; }
+.curso [aria-hidden="true"] *, .regalo [aria-hidden="true"] *, .rumbo [aria-hidden="true"] *, .cupon [aria-hidden="true"] *, .hack [aria-hidden="true"] * { pointer-events: none; }
 /* y los botones quedan siempre por encima */
 .gala-acciones { position: relative; z-index: 7; }
 

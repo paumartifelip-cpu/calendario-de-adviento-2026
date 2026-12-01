@@ -338,6 +338,42 @@
       .forEach(([t, acorde, dur]) => metales(a, s, en(t), acorde, dur, 0.055));
   }
 
+  // Billete del Hackathon: teclado, 24 pitidos que suben, acceso concedido y fanfarria.
+  function partituraHackathon(a, s, t0) {
+    const en = (seg) => t0 + seg;
+    const teclear = (desde, hasta) => {
+      for (let t = desde; t < hasta; t += 0.07 + Math.random() * 0.07) ruido(a, s, en(t), 0.025, 0.22, "bandpass", 3200, undefined, 0.002);
+    };
+    [55, 82.4].forEach((f) => nota(a, s, en(0.1), f, 12, 0.07, "sawtooth", f, 2));
+    teclear(0.5, 1.9);
+    teclear(2.4, 3.8);
+    // un pitido por cada una de las 24 puertas
+    for (let i = 0; i < 24; i++) {
+      nota(a, s, en(4.2 + i * 0.25), 330 * 2 ** (i / 14), 0.16, 0.12, "square");
+      if (i % 4 === 0) latido(a, s, en(4.2 + i * 0.25), 0.3);
+    }
+    teclear(10.4, 11.3);
+    ruido(a, s, en(11), 1.4, 0.3, "bandpass", 250, 7000, 1.35);
+    // acceso concedido
+    golpe(a, s, en(12.4), 0.7);
+    [0, 0.14, 0.28].forEach((t, i) => nota(a, s, en(12.4 + t), 880 * (1 + i * 0.5), 0.3, 0.16, "square"));
+    // entra el billete
+    golpe(a, s, en(13.6), 0.75);
+    nota(a, s, en(13.6), 200, 1.6, 0.18, "sawtooth", 45);
+    ruido(a, s, en(13.6), 2.6, 0.2, "highpass", 4500);
+    aplausos(a, s, en(13.9), 5, 0.15);
+    [[13.75, [DO, MI, SOL], 0.2], [14, [DO, MI, SOL], 0.2], [14.25, [MI, SOL, DO5], 0.2], [14.5, [SOL, DO5, MI5], 1.5]]
+      .forEach(([t, acorde, dur]) => metales(a, s, en(t), acorde, dur));
+    golpe(a, s, en(15.4), 0.55); // título
+    [DO5, MI5, SOL5, DO6].forEach((f, i) => campana(a, s, en(16.4 + i * 0.13), f));
+    golpe(a, s, en(17.6), 0.45); // sello 24/24
+    for (let i = 0; i < 13; i++) campana(a, s, en(18.2 + i * 0.07), 700 * 2 ** (i / 12), 0.09);
+    golpe(a, s, en(19.8), 0.7);
+    aplausos(a, s, en(19.7), 4.5, 0.2);
+    [[19.8, [DO5, MI5, SOL5], 0.22], [20.08, [DO5, MI5, SOL5], 0.22], [20.36, [DO, SOL, DO5, MI5, SOL5, DO6], 2.8]]
+      .forEach(([t, acorde, dur]) => metales(a, s, en(t), acorde, dur, 0.055));
+  }
+
   // Hay que llamarla durante un clic: los móviles no dejan activar audio de otra forma.
   function preparar() {
     try {
@@ -354,7 +390,7 @@
     const limitador = ctx.createDynamicsCompressor(); // evita saturaciones
     volumen.gain.value = 0.8;
     volumen.connect(limitador).connect(ctx.destination);
-    const banda = { oro: partitura, plata: partituraPlata, foco: partituraFoco, ko: partituraKo, antigravity: partituraAntigravity, regalo: partituraRegalo, rumbo: partituraRumbo, cupon: partituraCupon }[tipo];
+    const banda = { oro: partitura, plata: partituraPlata, foco: partituraFoco, ko: partituraKo, antigravity: partituraAntigravity, regalo: partituraRegalo, rumbo: partituraRumbo, cupon: partituraCupon, hackathon: partituraHackathon }[tipo];
     banda(ctx, volumen, ctx.currentTime + 0.05, letras);
     return {
       silenciar(si) { volumen.gain.setTargetAtTime(si ? 0 : 0.8, ctx.currentTime, 0.03); },
@@ -365,5 +401,5 @@
     };
   }
 
-  window.sonidoDorado = { preparar, tocar, partitura, partituraPlata, partituraFoco, partituraKo, partituraAntigravity, partituraRegalo, partituraRumbo, partituraCupon };
+  window.sonidoDorado = { preparar, tocar, partitura, partituraPlata, partituraFoco, partituraKo, partituraAntigravity, partituraRegalo, partituraRumbo, partituraCupon, partituraHackathon };
 })();

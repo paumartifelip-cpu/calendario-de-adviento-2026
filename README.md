@@ -11,3 +11,5 @@
 - `supabase/` guarda el SQL aplicado, en orden (`01` a `04`).
 
 **Este repositorio es público:** no subas aquí las sorpresas ni los premios reales. Se cargan directamente en Supabase.
+
+Quien abre las 24 puertas recibe el billete del hackathon (`hackathon.js`).
