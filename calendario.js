@@ -1,6 +1,8 @@
 (() => {
   const ANIO = 2026;
   const DIAS = 24;
+  // Hasta este día (incluido) se pueden abrir las puertas atrasadas.
+  const MARGEN = 5;
   // Cada persona tiene las puertas según su hora. La zona se detecta la
   // primera vez y a partir de ahí manda la que guarda el servidor.
   const ZONA_DISPOSITIVO = Intl.DateTimeFormat().resolvedOptions().timeZone || "Europe/Madrid";
@@ -43,7 +45,8 @@
   // Las fechas AAAA-MM-DD se pueden comparar como texto.
   const disponible = (dia) => vistaPrevia || ahora().fecha >= fechaDe(dia);
 
-  const caducada = (dia) => !vistaPrevia && ahora().fecha > fechaDe(dia);
+  const enMargen = () => ahora().fecha <= fechaDe(MARGEN);
+  const caducada = (dia) => !vistaPrevia && !enMargen() && ahora().fecha > fechaDe(dia);
 
   // El correo se recuerda en este navegador; lo demás vive en el servidor.
   const memoria = {
@@ -292,7 +295,9 @@
       return rechazar(boton, `Paciencia: esta puerta se abre el ${dia} de diciembre`);
     }
     if (caducada(dia) && !abiertas.has(dia)) {
-      return rechazar(boton, `Esta puerta solo se podía abrir el ${dia} de diciembre`);
+      return rechazar(boton, dia <= MARGEN
+        ? `Las puertas del 1 al ${MARGEN} solo se podían abrir hasta el ${MARGEN} de diciembre`
+        : `Esta puerta solo se podía abrir el ${dia} de diciembre`);
     }
     if (abriendo) return;
     sonidoDorado.preparar(); // el audio solo se puede activar durante el clic
@@ -527,7 +532,8 @@
   let fechaPintada;
   function actualizar() {
     const { fecha, segundosDelDia } = ahora();
-    if (fecha !== fechaPintada) {
+    const cambioDeDia = fecha !== fechaPintada;
+    if (cambioDeDia) {
       fechaPintada = fecha;
       pintar();
     }
@@ -537,8 +543,16 @@
       .map((n) => String(Math.floor(n)).padStart(2, "0"))
       .join(":");
 
+    // El aviso de arriba cambia cuando termina el margen.
+    if (cambioDeDia) $("aviso-regla").innerHTML = enMargen()
+      ? `<strong>📅 Hasta el ${MARGEN} de diciembre puedes ponerte al día</strong> y abrir las puertas atrasadas.<br>
+         <strong>Desde el día ${MARGEN + 1}, cada puerta solo se abre en su día:</strong> si no entras, la pierdes.`
+      : `<strong>⚠️ Cada puerta solo se puede abrir en su día.</strong><br>Si no entras, la pierdes.`;
+
     let mensaje;
     if (fecha < fechaDe(1)) mensaje = "El calendario empieza el 1 de diciembre";
+    else if (fecha < fechaDe(MARGEN)) mensaje = `La próxima puerta se abre en ${reloj}`;
+    else if (fecha === fechaDe(MARGEN)) mensaje = `Último día para ponerte al día: quedan ${reloj}`;
     else if (fecha <= fechaDe(DIAS)) mensaje = `La puerta de hoy se cierra en ${reloj}`;
     else mensaje = "¡Feliz Navidad!";
     $("estado").textContent = mensaje;

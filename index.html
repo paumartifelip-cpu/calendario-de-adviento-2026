@@ -24,6 +24,10 @@
       </h1>
       <p class="subtitulo">Navidad 2026</p>
       <p id="estado" class="estado" aria-live="polite"></p>
+      <p id="aviso-regla" class="aviso-regla">
+        <strong>📅 Hasta el 5 de diciembre puedes ponerte al día</strong> y abrir las puertas atrasadas.<br>
+        <strong>Desde el día 6, cada puerta solo se abre en su día:</strong> si no entras, la pierdes.
+      </p>
     </header>
 
     <form id="entrada" class="entrada" novalidate hidden>
@@ -32,7 +36,7 @@
         <input id="correo" type="email" autocomplete="email" placeholder="tu@correo.com" required>
         <button type="submit">Entrar</button>
       </div>
-      <p class="entrada-nota">Guardamos tu correo, tu zona horaria y tus puertas abiertas. Las puertas cambian a medianoche según tu hora. Usa siempre el mismo correo.</p>
+      <p class="entrada-nota">Guardamos tu correo, tu zona horaria y tus puertas abiertas. Los días cambian a medianoche según tu hora. Usa siempre el mismo correo.</p>
     </form>
 
     <section id="panel" class="panel" aria-label="Tu progreso" hidden>
@@ -65,7 +69,7 @@
       <span id="sesion-correo"></span> · <button type="button" id="salir">Cambiar de correo</button>
     </p>
 
-    <footer>Cada puerta solo se puede abrir su día. ¡Vuelve mañana!</footer>
+    <footer>Desde el 6 de diciembre, cada puerta solo se abre en su día. ¡No te la pierdas!</footer>
   </main>
 
   <p id="aviso" class="aviso" role="status"></p>

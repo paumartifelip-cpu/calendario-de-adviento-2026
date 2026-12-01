@@ -1,0 +1,6 @@
+-- Aplicado como "margen_primeros_5_dias": cambia una condición de public.abrir().
+-- Hasta el 5 de diciembre (hora de cada persona) se pueden abrir las puertas
+-- atrasadas. Desde el 6, cada puerta solo se abre en su día.
+--
+--   if v_hoy > date '2026-12-05' and v_hoy > make_date(2026, 12, p_dia)
+--      and la puerta no estaba abierta then raise exception 'dia_caducado';
