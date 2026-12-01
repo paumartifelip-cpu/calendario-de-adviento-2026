@@ -167,7 +167,7 @@
       enMs(APERTURA + 250, () => ondas.push({ r: 10, alfa: 0.8 }));
       enMs(12400, descifrar);
       enMs(12400, () => { cajaCodigo.style.visibility = "visible"; });
-      enMs(13900, () => explosion(innerWidth / 2, innerHeight * 0.55, 60, 10)); // sello GRATIS
+      enMs(13900, () => explosion(innerWidth / 2, innerHeight * 0.55, 60, 10)); // sello de la llamada
       for (let ms = 15500; ms < DURACION; ms += 600) {
         enMs(ms, () => explosion(innerWidth * azar(0.12, 0.88), innerHeight * azar(0.12, 0.6), 45, 8));
       }

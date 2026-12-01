@@ -1,0 +1,9 @@
+-- Aplicado como "cupon_esia_sin_plateados".
+-- * Los billetes plateados (acceso gratis) dejan de repartirse. La tabla se conserva.
+-- * Cupón de la Escuela Superior de IA (290 € -> 9 €) para quien no tenga premio:
+--   cada miembro tiene un dia_cupon al azar (10-20) y lo recibe en la primera
+--   puerta nueva desde ese día si no tiene premio. El código se muestra 24 horas.
+-- * Tablas nuevas: privado.cupon y privado.cupones_entregados.
+--
+-- El código del cupón NO se guarda en este repositorio. Para cambiarlo:
+--   update privado.cupon set codigo = '...' where id = 1;

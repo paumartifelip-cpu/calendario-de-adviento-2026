@@ -55,12 +55,13 @@
   let abiertas = new Set();
   let diaDorado = null;
   let doradoEncontrado = false;
+  let diaCupon = null;
   let diaPlata = null;
-  let plataEncontrados = 0;
   let diaFoco = null;
   let focoEncontrado = false;
   let diaMes = null;
   let mesEncontrados = 0;
+  let diaRumbo = null;
   let diaCurso = null;
   let cursoGanado = null;
   let cursosEncontrados = { antigravity: 0, ko: 0 };
@@ -97,12 +98,13 @@
     abiertas = new Set(estado.abiertas);
     diaDorado = estado.dia_dorado;
     doradoEncontrado = estado.dorado_encontrado;
+    diaCupon = estado.dia_cupon_recibido;
     diaPlata = estado.dia_plata;
-    plataEncontrados = estado.plata_encontrados;
     diaFoco = estado.dia_foco;
     focoEncontrado = estado.foco_encontrado;
     diaCurso = estado.dia_curso;
     diaMes = estado.dia_mes;
+    diaRumbo = estado.dia_rumbo;
     mesEncontrados = estado.mes_encontrados;
     cursoGanado = estado.curso_ganado;
     cursosEncontrados = { antigravity: estado.antigravity_encontrados, ko: estado.ko_encontrados };
@@ -120,8 +122,8 @@
     abiertas = new Set();
     diaDorado = null;
     doradoEncontrado = false;
+    diaCupon = null;
     diaPlata = null;
-    plataEncontrados = 0;
     diaFoco = null;
     focoEncontrado = false;
     diaCurso = null;
@@ -129,6 +131,7 @@
     cursosEncontrados = { antigravity: 0, ko: 0 };
     diaMes = null;
     mesEncontrados = 0;
+    diaRumbo = null;
     premioFinal = null;
     vistaPrevia = false;
     formato = crearFormato(ZONA_DISPOSITIVO);
@@ -201,9 +204,11 @@
       boton.classList.toggle("abierta", abierta);
       boton.classList.toggle("hoy", esHoy);
       boton.classList.toggle("dorada", dia === diaDorado);
+      boton.classList.toggle("con-cupon", dia === diaCupon);
       boton.classList.toggle("plateada", dia === diaPlata);
       boton.classList.toggle("estelar", dia === diaFoco);
       boton.classList.toggle("con-regalo", dia === diaMes);
+      boton.classList.toggle("con-rumbo", dia === diaRumbo);
       boton.classList.toggle("con-ko", dia === diaCurso && cursoGanado === "ko");
       boton.classList.toggle("con-anti", dia === diaCurso && cursoGanado === "antigravity");
 
@@ -239,11 +244,10 @@
   const sinMovimiento = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const esperar = (ms) => new Promise((listo) => setTimeout(listo, ms));
 
-  function confeti(boton, dorado, plateado) {
+  function confeti(boton, dorado) {
     const caja = boton.getBoundingClientRect();
     const colores = dorado
       ? ["#fff3c4", "#f3d581", "#dfb04f", "#b8862f"]
-      : plateado ? ["#ffffff", "#e8eefc", "#c3cde6", "#9fb4ff"]
       : ["#ffffff", "#ffffff", "#f6d9a6", "#1f4a3a", "#faf3e8"];
     for (let i = 0; i < (dorado ? 150 : 70); i++) {
       const trozo = crear("span", { className: "confeti" });
@@ -266,7 +270,7 @@
   }
 
   // La hoja de la puerta gira sobre su bisagra y deja ver la luz de dentro.
-  async function animarApertura(boton, dia, dorado, plateado) {
+  async function animarApertura(boton, dia, dorado) {
     if (sinMovimiento) return;
     const hueco = crear("span", { className: "hueco" });
     const hoja = crear("span", { className: "hoja", textContent: dia });
@@ -275,7 +279,7 @@
     boton.append(hueco, hoja);
     boton.classList.add("abriendose");
     await esperar(250);
-    confeti(boton, dorado, plateado);
+    confeti(boton, dorado);
     await esperar(850);
     hueco.remove();
     hoja.remove();
@@ -298,9 +302,10 @@
       // El servidor vuelve a comprobar la fecha antes de entregar la sorpresa.
       const datos = await llamar("abrir", { p_correo: correo, p_dia: dia });
       const esNueva = !abiertas.has(dia);
-      if (esNueva) await animarApertura(boton, dia, Boolean(datos.codigo_dorado), Boolean(datos.codigo_plata));
+      if (esNueva) await animarApertura(boton, dia, Boolean(datos.codigo_dorado));
       abiertas.add(dia);
       if (datos.codigo_dorado) diaDorado = dia;
+      if (datos.cupon) diaCupon = dia;
       if (datos.codigo_plata) diaPlata = dia;
       if (datos.codigo_foco) diaFoco = dia;
       focoEncontrado = datos.foco_encontrado;
@@ -310,8 +315,8 @@
       }
       cursosEncontrados = { antigravity: datos.antigravity_encontrados, ko: datos.ko_encontrados };
       if (datos.codigo_mes) diaMes = dia;
+      if (datos.codigo_rumbo) diaRumbo = dia;
       mesEncontrados = datos.mes_encontrados;
-      plataEncontrados = datos.plata_encontrados;
       doradoEncontrado = datos.dorado_encontrado;
       premioFinal = datos.premio_final;
       pintar();
@@ -324,8 +329,13 @@
         await celebrarCurso(datos.curso, datos.codigo_curso, { saltable: !esNueva });
       } else if (datos.codigo_mes) {
         await celebrarRegalo(datos.codigo_mes, { saltable: !esNueva });
+      } else if (datos.codigo_rumbo) {
+        await celebrarRumbo(datos.codigo_rumbo, { saltable: !esNueva });
       } else if (datos.codigo_plata) {
         await celebrarBilletePlata(datos.codigo_plata, { saltable: !esNueva });
+      } else if (esNueva && datos.cupon?.codigo) {
+        // Al volver a abrir la puerta no se repite: el cupón queda dentro de la sorpresa.
+        await celebrarCupon(datos.cupon.codigo, () => textoCaducidad(datos.cupon.caduca));
       }
       mostrarSorpresa(dia, datos);
     } catch (error) {
@@ -339,16 +349,43 @@
     }
   }
 
+  // Tiempo que le queda al cupón, según el reloj del servidor.
+  function textoCaducidad(caduca) {
+    const resta = Math.floor((Date.parse(caduca) - (Date.now() + desfase)) / 1000);
+    if (resta <= 0) return "Este cupón ha caducado";
+    const reloj = [resta / 3600, (resta % 3600) / 60, resta % 60]
+      .map((n) => String(Math.floor(n)).padStart(2, "0")).join(":");
+    return `Caduca en ${reloj}`;
+  }
+
+  let relojCupon;
+  function mostrarCupon(cupon) {
+    clearInterval(relojCupon);
+    $("boleto-cupon").hidden = !cupon;
+    if (!cupon) return;
+    const pintarCupon = () => {
+      const texto = textoCaducidad(cupon.caduca);
+      const vigente = Boolean(cupon.codigo) && texto !== "Este cupón ha caducado";
+      $("boleto-cupon-codigo").textContent = vigente ? cupon.codigo : "";
+      $("boleto-cupon-cuenta").textContent = vigente ? texto : "Este cupón ha caducado";
+    };
+    pintarCupon();
+    relojCupon = setInterval(pintarCupon, 1000);
+  }
+
   function mostrarSorpresa(dia, datos) {
     $("ventana-dia").textContent = `${dia} de diciembre`;
     $("ventana-titulo").textContent = datos.titulo;
 
     $("boleto").hidden = !datos.codigo_dorado;
     $("boleto-codigo").textContent = datos.codigo_dorado || "";
+    mostrarCupon(datos.cupon);
     $("boleto-plata").hidden = !datos.codigo_plata;
     $("boleto-plata-codigo").textContent = datos.codigo_plata || "";
     $("boleto-foco").hidden = !datos.codigo_foco;
     $("boleto-foco-codigo").textContent = datos.codigo_foco || "";
+    $("boleto-rumbo").hidden = !datos.codigo_rumbo;
+    $("boleto-rumbo-codigo").textContent = datos.codigo_rumbo || "";
     $("boleto-mes").hidden = !datos.codigo_mes;
     $("boleto-mes-codigo").textContent = datos.codigo_mes || "";
     $("boleto-curso").hidden = !datos.codigo_curso;
@@ -386,7 +423,9 @@
       : datos.codigo_mes
       ? "🎁 ¡Me ha tocado un mes gratis de Skool en el Calendario de Adviento!"
       : datos.codigo_plata
-      ? "❄️ ¡Me ha tocado un BILLETE PLATEADO en el Calendario de Adviento de Skool! Acceso gratis a la Escuela Superior de IA."
+      ? "❄️ ¡Me ha tocado un BILLETE PLATEADO en el Calendario de Adviento de Skool! Tengo una llamada con Pau."
+      : datos.codigo_rumbo
+      ? "🧭 ¡Me ha tocado una suscripción a Rumbo en el Calendario de Adviento de Skool!"
       : `🎁 Puerta ${dia} del Calendario de Adviento de Skool: me ha tocado «${datos.titulo}». ¿Y a ti?`)
       + (seguidos > 1 ? `\n🔥 Llevo ${enDias(seguidos)}.` : "");
     prepararCompartir(true);
@@ -427,10 +466,12 @@
     $("ventana-dia").textContent = "24 de 24 puertas";
     $("ventana-titulo").textContent = "¡Lo has conseguido!";
     $("boleto").hidden = true;
+    mostrarCupon(null);
     $("boleto-plata").hidden = true;
     $("boleto-foco").hidden = true;
     $("boleto-curso").hidden = true;
     $("boleto-mes").hidden = true;
+    $("boleto-rumbo").hidden = true;
     $("ventana-contenido").replaceChildren();
     mostrarPremio(premioFinal);
     prepararCompartir(false);

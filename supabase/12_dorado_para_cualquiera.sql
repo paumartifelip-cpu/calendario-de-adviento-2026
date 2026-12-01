@@ -1,0 +1,12 @@
+-- Aplicado como "dorado_para_cualquiera": cambia una parte de public.abrir().
+-- El billete dorado (solo hay uno) puede ganarlo alguien que ya tenga otro premio.
+-- Los demás premios siguen siendo como máximo uno por persona, y quien gana el
+-- dorado ya no recibe otro después. Una misma puerta nunca da dos premios.
+--
+-- Estructura del reparto dentro de abrir():
+--   if apertura nueva then
+--     intentar el dorado
+--     if no ha tocado el dorado and no tiene_premio(persona) then
+--       foco -> cursos -> plateados -> mes -> Rumbo
+--     end if
+--   end if

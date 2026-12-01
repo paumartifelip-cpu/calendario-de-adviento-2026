@@ -80,9 +80,15 @@
     </div>
     <div id="boleto-plata" class="boleto plateado" hidden>
       <p class="boleto-marca">❄ Billete plateado ❄</p>
-      <p class="boleto-frase">Acceso gratuito a la Escuela Superior de IA</p>
+      <p class="boleto-frase">Una llamada con Pau de 15 a 20 minutos</p>
       <p id="boleto-plata-codigo" class="boleto-codigo"></p>
-      <p class="boleto-nota">Haz una captura y envíala por Skool para recibir tu acceso.</p>
+      <p class="boleto-nota">Haz una captura y envíala por Skool para agendar tu llamada.</p>
+    </div>
+    <div id="boleto-cupon" class="boleto cupon-boleto" hidden>
+      <p class="boleto-marca">🎟️ Cupón exclusivo</p>
+      <p class="boleto-frase">Escuela Superior de IA: de 290 € a 9 €</p>
+      <p id="boleto-cupon-codigo" class="boleto-codigo"></p>
+      <p id="boleto-cupon-cuenta" class="boleto-nota"></p>
     </div>
     <div id="boleto-foco" class="boleto estelar" hidden>
       <p class="boleto-marca">▶ El Foco ▶</p>
@@ -101,6 +107,12 @@
       <p class="boleto-frase">Un mes gratis de nuestra comunidad de Skool</p>
       <p id="boleto-mes-codigo" class="boleto-codigo"></p>
       <p class="boleto-nota">Si no eres miembro, es para ti. Si ya lo eres, puedes regalarlo. Envía una captura por Skool.</p>
+    </div>
+    <div id="boleto-rumbo" class="boleto rumbo-boleto" hidden>
+      <p class="boleto-marca">🧭 Premio Rumbo</p>
+      <p class="boleto-frase">Una suscripción a Rumbo</p>
+      <p id="boleto-rumbo-codigo" class="boleto-codigo"></p>
+      <p class="boleto-nota">Haz una captura y envíala por Skool para recibir tu suscripción.</p>
     </div>
     <p id="ventana-dia" class="ventana-dia"></p>
     <h2 id="ventana-titulo"></h2>
@@ -131,27 +143,6 @@
     </div>
     <button type="button" id="gala-sonido" class="gala-sonido" aria-pressed="false">🔊 Sonido</button>
     <button type="button" id="gala-saltar" class="gala-saltar" hidden>Saltar animación</button>
-  </dialog>
-
-  <dialog id="plata" class="plata" aria-labelledby="plata-h">
-    <div class="plata-aurora" aria-hidden="true"></div>
-    <canvas id="plata-lienzo" aria-hidden="true"></canvas>
-    <p class="plata-intro uno" aria-hidden="true">Shhh… ¿lo oyes?</p>
-    <p class="plata-intro dos" aria-hidden="true">Algo se está formando en la nieve…</p>
-    <div class="plata-rayo" aria-hidden="true"></div>
-    <div class="plata-escena">
-      <div class="plata-billete">
-        <p class="plata-arriba">❄ Billete plateado · Uno de solo 10 ❄</p>
-        <h2 id="plata-h">Billete Plateado</h2>
-        <p class="plata-premio">Acceso gratuito a la<br><strong>Escuela Superior de Inteligencia Artificial</strong></p>
-        <p class="plata-precio"><s>290 €</s><span class="plata-sello">GRATIS</span></p>
-        <p id="plata-codigo" class="plata-codigo"></p>
-      </div>
-      <p class="plata-final">🎓 ¡Nos vemos en la academia!</p>
-      <div class="gala-acciones"><button type="button" id="plata-seguir" hidden>Continuar</button></div>
-    </div>
-    <button type="button" id="plata-sonido" class="gala-sonido" aria-pressed="false">🔊 Sonido</button>
-    <button type="button" id="plata-saltar" class="gala-saltar" hidden>Saltar animación</button>
   </dialog>
 
   <dialog id="foco" class="foco" aria-labelledby="foco-h">
@@ -249,12 +240,99 @@
     <button type="button" id="regalo-saltar" class="gala-saltar" hidden>Saltar animación</button>
   </dialog>
 
+  <dialog id="rumbo" class="rumbo" aria-labelledby="rumbo-h">
+    <div class="rumbo-fichas" aria-hidden="true">
+      <span class="rumbo-ficha" style="left:9%;top:14%;background:#fcd34d;animation-delay:0.8s">🎯</span>
+      <span class="rumbo-ficha" style="left:3%;top:38%;background:#7dd3fc;animation-delay:1.3s">🛠️</span>
+      <span class="rumbo-ficha" style="left:9%;top:63%;background:#bef264;animation-delay:1.8s">💰</span>
+      <span class="rumbo-ficha" style="left:17%;top:84%;background:#fdba74;animation-delay:2.3s">🚀</span>
+      <span class="rumbo-ficha" style="left:37%;top:89%;background:#86efac;animation-delay:2.8s">🌱</span>
+      <span class="rumbo-ficha" style="left:62%;top:89%;background:#fde047;animation-delay:3.3s">⚡</span>
+      <span class="rumbo-ficha" style="left:83%;top:83%;background:#f0abfc;animation-delay:3.8s">📈</span>
+      <span class="rumbo-ficha" style="left:89%;top:61%;background:#67e8f9;animation-delay:4.3s">📊</span>
+      <span class="rumbo-ficha" style="left:92%;top:36%;background:#f9a8d4;animation-delay:4.8s">💡</span>
+      <span class="rumbo-ficha" style="left:80%;top:13%;background:#fda4af;animation-delay:5.3s">🏆</span>
+    </div>
+    <p class="rumbo-intro uno" aria-hidden="true">¿Sabes a dónde va tu dinero?</p>
+    <p class="rumbo-intro dos" aria-hidden="true">Vamos a poner orden…</p>
+    <div class="rumbo-brujula" aria-hidden="true"><span class="rumbo-norte">N</span><span class="rumbo-aguja"></span></div>
+    <div class="rumbo-destello" aria-hidden="true"></div>
+    <div class="rumbo-escena">
+      <p class="rumbo-marca" aria-label="rumbo"><span>r</span><span>u</span><span>m</span><span>b</span><span>o</span></p>
+      <p class="rumbo-lema">Menos ruido, <strong>más rumbo</strong></p>
+      <svg class="rumbo-grafica" viewBox="0 0 300 80" aria-hidden="true"><path pathLength="1" d="M8 70 L60 56 L104 62 L156 38 L204 44 L286 10"/><path class="punta" pathLength="1" d="M264 9 L288 9 L283 32"/></svg>
+      <h2 id="rumbo-h">¡Has ganado una suscripción a Rumbo!</h2>
+      <p class="rumbo-texto">La app para gestionar muy bien tu dinero</p>
+      <p id="rumbo-codigo" class="rumbo-codigo"></p>
+      <p class="rumbo-unico">Solo hay 5 en toda la comunidad</p>
+      <p class="rumbo-final">🧭 ¡Toma el rumbo de tu dinero! 🧭</p>
+      <div class="gala-acciones"><button type="button" id="rumbo-seguir" hidden>Continuar</button></div>
+    </div>
+    <canvas id="rumbo-lienzo" aria-hidden="true"></canvas>
+    <button type="button" id="rumbo-sonido" class="gala-sonido" aria-pressed="false">🔊 Sonido</button>
+    <button type="button" id="rumbo-saltar" class="gala-saltar" hidden>Saltar animación</button>
+  </dialog>
+
+  <dialog id="plata" class="plata" aria-labelledby="plata-h">
+    <div class="plata-aurora" aria-hidden="true"></div>
+    <canvas id="plata-lienzo" aria-hidden="true"></canvas>
+    <p class="plata-intro uno" aria-hidden="true">Shhh… ¿lo oyes?</p>
+    <p class="plata-intro dos" aria-hidden="true">Algo se está formando en la nieve…</p>
+    <div class="plata-rayo" aria-hidden="true"></div>
+    <div class="plata-escena">
+      <div class="plata-billete">
+        <p class="plata-arriba">❄ Billete plateado · Uno de solo 20 ❄</p>
+        <h2 id="plata-h">Billete Plateado</h2>
+        <p class="plata-premio">Has ganado una<br><strong>Llamada uno a uno con Pau</strong></p>
+        <p class="plata-precio"><span class="plata-sello">📞 15–20 MIN</span></p>
+        <p id="plata-codigo" class="plata-codigo"></p>
+      </div>
+      <p class="plata-final">📞 ¡Hablamos pronto!</p>
+      <div class="gala-acciones"><button type="button" id="plata-seguir" hidden>Continuar</button></div>
+    </div>
+    <button type="button" id="plata-sonido" class="gala-sonido" aria-pressed="false">🔊 Sonido</button>
+    <button type="button" id="plata-saltar" class="gala-saltar" hidden>Saltar animación</button>
+  </dialog>
+
+  <dialog id="cupon" class="cupon" aria-labelledby="cupon-h">
+    <div class="cupon-rayos" aria-hidden="true"></div>
+    <p class="cupon-intro uno" aria-hidden="true">Espera… hoy hay algo solo para ti</p>
+    <p class="cupon-intro dos" aria-hidden="true">Viene envuelto para regalo…</p>
+    <div class="cupon-destello" aria-hidden="true"></div>
+    <div class="cupon-escena">
+      <p class="cupon-regalo">🎁 Tu cupón de regalo</p>
+      <div class="cupon-marco">
+        <div class="cupon-ticket">
+          <div class="cupon-lado" aria-hidden="true"><span>ESIA</span></div>
+          <div class="cupon-cuerpo">
+            <p class="cupon-marca">Cupón exclusivo</p>
+            <h2 id="cupon-h">Escuela Superior de I-A</h2>
+            <p class="cupon-precio"><s>290 €</s><strong>9 €</strong><em>−97 %</em></p>
+            <p id="cupon-codigo" class="cupon-codigo"></p>
+          </div>
+        </div>
+        <div class="cupon-envoltorio" aria-hidden="true">
+          <span class="cinta horizontal"></span><span class="cinta vertical"></span>
+          <span class="mono">🎀</span>
+        </div>
+      </div>
+      <p class="cupon-tiempo">⏳ Canjeable solo durante 24 horas<br><span id="cupon-cuenta"></span></p>
+      <button type="button" id="cupon-copiar" class="cupon-copiar">Copiar código</button>
+      <p id="cupon-aviso" class="cupon-aviso" role="status"></p>
+      <div class="gala-acciones"><button type="button" id="cupon-seguir" hidden>Continuar</button></div>
+    </div>
+    <canvas id="cupon-lienzo" aria-hidden="true"></canvas>
+    <button type="button" id="cupon-sonido" class="gala-sonido">🔊 Sonido</button>
+  </dialog>
+
   <script src="sonido.js"></script>
   <script src="billete.js"></script>
   <script src="plata.js"></script>
   <script src="foco.js"></script>
   <script src="cursos.js"></script>
   <script src="regalo.js"></script>
+  <script src="rumbo.js"></script>
+  <script src="cupon.js"></script>
   <script src="calendario.js"></script>
 </body>
 </html>

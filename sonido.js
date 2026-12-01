@@ -126,7 +126,7 @@
     for (let i = 0; i < letras * 4; i++) nota(a, s, en(12.4 + i * 0.06), 1200 + ((i * 397) % 1400), 0.045, 0.035, "square");
     for (let i = 0; i < letras; i++) campana(a, s, en(12.63 + i * 0.24), escala[i % escala.length], 0.05);
 
-    // 13,9 s: sello de GRATIS (cae después de tachar el precio)
+    // 13,9 s: sello con la duración de la llamada
     golpe(a, s, en(13.9), 0.55);
     campana(a, s, en(13.95), 1568, 0.14);
 
@@ -270,6 +270,74 @@
     metales(a, s, en(13.6), [DO, MI, SOL, DO5, MI5], 2.4, 0.05);
   }
 
+  // Rumbo: monedas, la brújula que busca el norte y una subida optimista.
+  function partituraRumbo(a, s, t0) {
+    const en = (seg) => t0 + seg;
+    const moneda = (t, v = 0.12) => {
+      nota(a, s, en(t), 1975.5, 0.09, v, "square");
+      nota(a, s, en(t + 0.07), 2637, 0.4, v, "triangle");
+    };
+    // cada ficha de colores entra con un "pop" más agudo
+    for (let i = 0; i < 10; i++) {
+      const t = 0.8 + i * 0.5;
+      nota(a, s, en(t), 300 + i * 55, 0.14, 0.2, "sine", 600 + i * 90);
+    }
+    [130.8, 164.8, 196].forEach((f) => nota(a, s, en(0.4), f, 6, 0.045, "triangle", f, 2));
+    // tic-tac de la brújula, cada vez más rápido
+    for (let t = 6.2, pausa = 0.26; t < 8.6; t += pausa, pausa = Math.max(0.045, pausa * 0.87)) {
+      ruido(a, s, en(t), 0.03, 0.3, "bandpass", 2600, undefined, 0.002);
+    }
+    ruido(a, s, en(7.6), 1.2, 0.2, "bandpass", 300, 6000, 1.1);
+    // ¡norte!
+    golpe(a, s, en(8.8), 0.6);
+    campana(a, s, en(8.8), 1046.5, 0.2);
+    for (let i = 0; i < 14; i++) moneda(8.9 + i * 0.11, 0.06);
+    // cinco letras de "rumbo"
+    [DO5, 587.3, MI5, SOL5, DO6].forEach((f, i) => campana(a, s, en(9.2 + i * 0.16), f, 0.15));
+    // la gráfica sube
+    [261.6, 293.7, 329.6, 392, 440, DO5, 587.3, MI5].forEach((f, i) => nota(a, s, en(10.6 + i * 0.15), f, 0.35, 0.13, "triangle"));
+    metales(a, s, en(11.8), [DO, MI, SOL, DO5], 1.3, 0.05);
+    moneda(13);
+    moneda(13.25);
+    golpe(a, s, en(14.4), 0.55);
+    aplausos(a, s, en(14.3), 2.6, 0.12);
+    [[14.4, [SOL, DO5, MI5], 0.22], [14.66, [SOL, DO5, MI5], 0.22], [14.92, [DO, SOL, DO5, MI5, SOL5, DO6], 2.3]]
+      .forEach(([t, acorde, dur]) => metales(a, s, en(t), acorde, dur, 0.05));
+  }
+
+  // El cupón de regalo: cascabeles, redoble, el lazo que estalla y caja registradora.
+  function partituraCupon(a, s, t0) {
+    const en = (seg) => t0 + seg;
+    const cascabel = (t, v) => {
+      ruido(a, s, en(t), 0.12, v, "highpass", 7000, undefined, 0.003);
+      [4186, 5274].forEach((f) => nota(a, s, en(t), f, 0.16, v * 0.18));
+    };
+    for (let t = 0.2, i = 0; t < 4.2; t += i % 4 === 3 ? 0.44 : 0.22, i++) cascabel(t, 0.1);
+    [DO5, MI5, SOL5].forEach((f, i) => campana(a, s, en(0.5 + i * 1.1), f, 0.09));
+    golpe(a, s, en(3), 0.5); // aterriza el paquete
+    // sacudida y redoble hasta romper el lazo
+    for (let t = 4.1, pausa = 0.12; t < 5.7; t += pausa, pausa = Math.max(0.045, pausa * 0.93)) {
+      ruido(a, s, en(t), 0.05, 0.08 + (t - 4.1) * 0.1, "bandpass", 1800, undefined, 0.003);
+    }
+    ruido(a, s, en(4.9), 0.9, 0.25, "bandpass", 300, 6500, 0.85);
+    nota(a, s, en(5.8), 180, 0.22, 0.5, "sine", 950); // ¡pop!
+    golpe(a, s, en(5.8), 0.65);
+    ruido(a, s, en(5.8), 2.2, 0.2, "highpass", 5000);
+    aplausos(a, s, en(6), 3, 0.1);
+    [[5.95, [DO, MI, SOL], 0.2], [6.2, [DO, MI, SOL], 0.2], [6.45, [SOL, DO5, MI5], 1.1]]
+      .forEach(([t, acorde, dur]) => metales(a, s, en(t), acorde, dur, 0.06));
+    nota(a, s, en(7.35), 500, 0.35, 0.14, "sawtooth", 160); // se tacha 290 €
+    golpe(a, s, en(8.05), 0.6); // 9 €
+    [1318.5, 1760, 2637].forEach((f, i) => campana(a, s, en(8.1 + i * 0.08), f, 0.18));
+    golpe(a, s, en(8.8), 0.35); // −97 %
+    for (let i = 0; i < 12; i++) campana(a, s, en(9.5 + i * 0.07), 700 * 2 ** (i / 12), 0.09);
+    [0, 0.25, 0.5].forEach((t) => latido(a, s, en(10.6 + t), 0.3));
+    golpe(a, s, en(11.8), 0.55);
+    for (let t = 11.8; t < 13.2; t += 0.18) cascabel(t, 0.1);
+    [[11.8, [DO5, MI5, SOL5], 0.2], [12.05, [DO5, MI5, SOL5], 0.2], [12.3, [DO, SOL, DO5, MI5, SOL5, DO6], 2.2]]
+      .forEach(([t, acorde, dur]) => metales(a, s, en(t), acorde, dur, 0.055));
+  }
+
   // Hay que llamarla durante un clic: los móviles no dejan activar audio de otra forma.
   function preparar() {
     try {
@@ -286,7 +354,7 @@
     const limitador = ctx.createDynamicsCompressor(); // evita saturaciones
     volumen.gain.value = 0.8;
     volumen.connect(limitador).connect(ctx.destination);
-    const banda = { oro: partitura, plata: partituraPlata, foco: partituraFoco, ko: partituraKo, antigravity: partituraAntigravity, regalo: partituraRegalo }[tipo];
+    const banda = { oro: partitura, plata: partituraPlata, foco: partituraFoco, ko: partituraKo, antigravity: partituraAntigravity, regalo: partituraRegalo, rumbo: partituraRumbo, cupon: partituraCupon }[tipo];
     banda(ctx, volumen, ctx.currentTime + 0.05, letras);
     return {
       silenciar(si) { volumen.gain.setTargetAtTime(si ? 0 : 0.8, ctx.currentTime, 0.03); },
@@ -297,5 +365,5 @@
     };
   }
 
-  window.sonidoDorado = { preparar, tocar, partitura, partituraPlata, partituraFoco, partituraKo, partituraAntigravity, partituraRegalo };
+  window.sonidoDorado = { preparar, tocar, partitura, partituraPlata, partituraFoco, partituraKo, partituraAntigravity, partituraRegalo, partituraRumbo, partituraCupon };
 })();

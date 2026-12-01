@@ -1,2 +1,5 @@
 .DS_Store
 .env*
+# pantalla de pruebas: solo en este ordenador, para no desvelar los premios
+pruebas.html
+pruebas.js
