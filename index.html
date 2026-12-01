@@ -9,6 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="estilos.css">
+  <link rel="preload" as="image" href="imagenes/curso-ko.jpg">
+  <link rel="preload" as="image" href="imagenes/curso-antigravity.jpg">
 </head>
 <body>
   <canvas id="nieve" aria-hidden="true"></canvas>
@@ -44,9 +46,15 @@
         <progress id="progreso" max="24" value="0" aria-label="Puertas abiertas"></progress>
         <button type="button" id="ver-premio" hidden>Ver mi premio</button>
       </div>
-      <div id="ficha-oro" class="ficha">
-        <p id="oro-titulo" class="ficha-titulo"></p>
-        <p id="oro-texto" class="ficha-texto"></p>
+      <div class="tesoros">
+        <p class="tesoros-titulo">Detrás de las puertas puede haber…</p>
+        <ul>
+          <li>🎓 Cursos gratis</li>
+          <li>🎫 Billete dorado de 100 €</li>
+          <li>🥈 Billetes plateados</li>
+          <li>🎁 Regalos</li>
+          <li>✨ Y más cosas…</li>
+        </ul>
       </div>
     </section>
 
@@ -65,9 +73,33 @@
     <button type="button" id="cerrar" class="cerrar" aria-label="Cerrar">×</button>
     <div id="boleto" class="boleto" hidden>
       <p class="boleto-marca">✦ Billete dorado ✦</p>
-      <p class="boleto-frase">Solo existe uno en toda la comunidad, y es tuyo.</p>
+      <p class="boleto-frase">¡Has ganado 100 €!<br>Solo existe uno en toda la comunidad.</p>
       <p id="boleto-codigo" class="boleto-codigo"></p>
       <p class="boleto-nota">Haz una captura y envíala por Skool para reclamarlo.</p>
+    </div>
+    <div id="boleto-plata" class="boleto plateado" hidden>
+      <p class="boleto-marca">❄ Billete plateado ❄</p>
+      <p class="boleto-frase">Acceso gratuito a la Escuela Superior de IA</p>
+      <p id="boleto-plata-codigo" class="boleto-codigo"></p>
+      <p class="boleto-nota">Haz una captura y envíala por Skool para recibir tu acceso.</p>
+    </div>
+    <div id="boleto-foco" class="boleto estelar" hidden>
+      <p class="boleto-marca">▶ El Foco ▶</p>
+      <p class="boleto-frase">Una mención en un vídeo de mi canal de YouTube</p>
+      <p id="boleto-foco-codigo" class="boleto-codigo"></p>
+      <p class="boleto-nota">Haz una captura y envíala por Skool, junto con lo que quieres promocionar.</p>
+    </div>
+    <div id="boleto-curso" class="boleto" hidden>
+      <p class="boleto-marca">🎓 Curso gratis</p>
+      <p id="boleto-curso-nombre" class="boleto-frase"></p>
+      <p id="boleto-curso-codigo" class="boleto-codigo"></p>
+      <p class="boleto-nota">Valorado en 347 €. Haz una captura y envíala por Skool para recibir tu acceso.</p>
+    </div>
+    <div id="boleto-mes" class="boleto mes" hidden>
+      <p class="boleto-marca">🎁 Tu regalo</p>
+      <p class="boleto-frase">Un mes gratis de nuestra comunidad de Skool</p>
+      <p id="boleto-mes-codigo" class="boleto-codigo"></p>
+      <p class="boleto-nota">Si no eres miembro, es para ti. Si ya lo eres, puedes regalarlo. Envía una captura por Skool.</p>
     </div>
     <p id="ventana-dia" class="ventana-dia"></p>
     <h2 id="ventana-titulo"></h2>
@@ -77,6 +109,151 @@
     <p id="compartir-estado" class="compartir-estado" role="status"></p>
   </dialog>
 
+  <dialog id="gala" class="gala" aria-labelledby="gala-titulo">
+    <div class="gala-rayos" aria-hidden="true"></div>
+    <div class="gala-orbe" aria-hidden="true"></div>
+    <canvas id="gala-lienzo" aria-hidden="true"></canvas>
+    <div class="gala-destello" aria-hidden="true"></div>
+    <p class="gala-intro uno" aria-hidden="true">Un momento…</p>
+    <p class="gala-intro dos" aria-hidden="true">Algo está brillando detrás de tu puerta…</p>
+    <p class="gala-intro tres" aria-hidden="true">Entre toda la comunidad, solo una persona puede encontrarlo…</p>
+    <div class="gala-escena">
+      <div class="gala-billete">
+        <p class="gala-arriba">✦ Calendario de Adviento de Skool ✦</p>
+        <h2 id="gala-titulo"><span>Billete</span> <span>Dorado</span></h2>
+        <p class="gala-frase">Solo existe uno en toda la comunidad.<br><strong>¡Y es tuyo!</strong></p>
+        <p class="gala-premio">100 €</p>
+        <p id="gala-codigo" class="gala-codigo"></p>
+      </div>
+      <p class="gala-enhorabuena">🎉 ¡Enhorabuena! 🎉</p>
+      <div class="gala-acciones"><button type="button" id="gala-seguir" hidden>Continuar</button></div>
+    </div>
+    <button type="button" id="gala-sonido" class="gala-sonido" aria-pressed="false">🔊 Sonido</button>
+    <button type="button" id="gala-saltar" class="gala-saltar" hidden>Saltar animación</button>
+  </dialog>
+
+  <dialog id="plata" class="plata" aria-labelledby="plata-h">
+    <div class="plata-aurora" aria-hidden="true"></div>
+    <canvas id="plata-lienzo" aria-hidden="true"></canvas>
+    <p class="plata-intro uno" aria-hidden="true">Shhh… ¿lo oyes?</p>
+    <p class="plata-intro dos" aria-hidden="true">Algo se está formando en la nieve…</p>
+    <div class="plata-rayo" aria-hidden="true"></div>
+    <div class="plata-escena">
+      <div class="plata-billete">
+        <p class="plata-arriba">❄ Billete plateado · Uno de solo 10 ❄</p>
+        <h2 id="plata-h">Billete Plateado</h2>
+        <p class="plata-premio">Acceso gratuito a la<br><strong>Escuela Superior de Inteligencia Artificial</strong></p>
+        <p class="plata-precio"><s>290 €</s><span class="plata-sello">GRATIS</span></p>
+        <p id="plata-codigo" class="plata-codigo"></p>
+      </div>
+      <p class="plata-final">🎓 ¡Nos vemos en la academia!</p>
+      <div class="gala-acciones"><button type="button" id="plata-seguir" hidden>Continuar</button></div>
+    </div>
+    <button type="button" id="plata-sonido" class="gala-sonido" aria-pressed="false">🔊 Sonido</button>
+    <button type="button" id="plata-saltar" class="gala-saltar" hidden>Saltar animación</button>
+  </dialog>
+
+  <dialog id="foco" class="foco" aria-labelledby="foco-h">
+    <div class="foco-haz izquierdo" aria-hidden="true"></div>
+    <div class="foco-haz derecho" aria-hidden="true"></div>
+    <p class="foco-intro uno" aria-hidden="true">Luces…</p>
+    <p class="foco-intro dos" aria-hidden="true">Cámaras…</p>
+    <p class="foco-intro tres" aria-hidden="true">Todo el foco está sobre ti</p>
+    <p class="foco-numero n3" aria-hidden="true">3</p>
+    <p class="foco-numero n2" aria-hidden="true">2</p>
+    <p class="foco-numero n1" aria-hidden="true">1</p>
+    <div class="foco-claqueta" aria-hidden="true">
+      <span class="foco-palo"></span>
+      <span class="foco-pizarra">¡ACCIÓN!</span>
+    </div>
+    <div class="foco-destello" aria-hidden="true"></div>
+    <div class="foco-escena">
+      <div class="foco-video">
+        <div class="foco-pantalla">
+          <span class="foco-rec">● EN EL FOCO</span>
+          <img src="imagenes/foto.png" alt="">
+          <span class="foco-play" aria-hidden="true"></span>
+        </div>
+        <div class="foco-barra" aria-hidden="true"><span></span></div>
+      </div>
+      <h2 id="foco-h">¡Vas a salir en mi canal!</h2>
+      <p class="foco-premio">Una mención en un vídeo de <strong>YouTube</strong> para promocionar <br>tu empresa, tu proyecto o lo que quieras</p>
+      <p class="foco-unico">⭐ Solo hay UNA en toda la comunidad ⭐</p>
+      <p id="foco-codigo" class="foco-codigo"></p>
+      <p class="foco-final">👏 ¡Enhorabuena! 👏</p>
+      <div class="gala-acciones"><button type="button" id="foco-seguir" hidden>Continuar</button></div>
+    </div>
+    <canvas id="foco-lienzo" aria-hidden="true"></canvas>
+    <button type="button" id="foco-sonido" class="gala-sonido" aria-pressed="false">🔊 Sonido</button>
+    <button type="button" id="foco-saltar" class="gala-saltar" hidden>Saltar animación</button>
+  </dialog>
+
+  <dialog id="curso" class="curso" aria-labelledby="curso-h">
+    <div class="curso-fondo" aria-hidden="true"></div>
+    <p id="curso-intro-1" class="curso-intro uno" aria-hidden="true"></p>
+    <p id="curso-intro-2" class="curso-intro dos" aria-hidden="true"></p>
+    <p id="curso-intro-3" class="curso-intro tres" aria-hidden="true"></p>
+    <div class="solo-ko" aria-hidden="true">
+      <div class="ko-golpe g1"><span class="ko-guante">🥊</span><span class="ko-onda">¡PUM!</span></div>
+      <div class="ko-golpe g2"><span class="ko-guante">🥊</span><span class="ko-onda">¡ZAS!</span></div>
+      <div class="ko-golpe g3"><span class="ko-guante">🥊</span><span class="ko-onda">¡BAM!</span></div>
+      <p class="ko-grande">K.O.</p>
+    </div>
+    <div class="solo-anti" aria-hidden="true">
+      <span class="anti-anillo a1"></span><span class="anti-anillo a2"></span><span class="anti-anillo a3"></span>
+      <p class="anti-numero n3">3</p><p class="anti-numero n2">2</p><p class="anti-numero n1">1</p>
+    </div>
+    <div class="curso-destello" aria-hidden="true"></div>
+    <div class="curso-escena">
+      <div class="curso-tarjeta"><img id="curso-imagen" alt="" width="626" height="335"></div>
+      <h2 id="curso-h"></h2>
+      <p class="curso-premio">Curso <strong id="curso-nombre"></strong></p>
+      <p class="curso-precio"><s>347 €</s><span class="curso-sello">GRATIS</span></p>
+      <p id="curso-codigo" class="curso-codigo"></p>
+      <p class="curso-unico">Solo 3 personas de la comunidad lo consiguen</p>
+      <p id="curso-final" class="curso-final"></p>
+      <div class="gala-acciones"><button type="button" id="curso-seguir" hidden>Continuar</button></div>
+    </div>
+    <canvas id="curso-lienzo" aria-hidden="true"></canvas>
+    <button type="button" id="curso-sonido" class="gala-sonido" aria-pressed="false">🔊 Sonido</button>
+    <button type="button" id="curso-saltar" class="gala-saltar" hidden>Saltar animación</button>
+  </dialog>
+
+  <dialog id="regalo" class="regalo" aria-labelledby="regalo-h">
+    <div class="regalo-fondo" aria-hidden="true"></div>
+    <p class="regalo-intro uno" aria-hidden="true">Un momento… aquí hay un paquete</p>
+    <p class="regalo-intro dos" aria-hidden="true">Parece que algo se mueve dentro…</p>
+    <div class="regalo-caja" aria-hidden="true">
+      <div class="regalo-sombra"></div>
+      <div class="regalo-cuerpo"></div>
+      <div class="regalo-tapa"><span class="regalo-lazo izq"></span><span class="regalo-lazo der"></span></div>
+    </div>
+    <div class="regalo-destello" aria-hidden="true"></div>
+    <div class="regalo-escena">
+      <div class="regalo-tarjeta">
+        <p class="regalo-marca">✦ Un regalo para compartir ✦</p>
+        <h2 id="regalo-h">1 mes gratis</h2>
+        <p class="regalo-donde">en nuestra comunidad de <img src="imagenes/skool.jpg" alt="Skool"></p>
+        <div class="regalo-opciones">
+          <p class="regalo-opcion a"><strong>¿Aún no eres miembro?</strong>Este mes es para ti 🙌</p>
+          <p class="regalo-opcion b"><strong>¿Ya eres miembro?</strong>Regálaselo a quien quieras 💝</p>
+        </div>
+        <p id="regalo-codigo" class="regalo-codigo"></p>
+      </div>
+      <p class="regalo-final">🎄 ¡Feliz Navidad! 🎄</p>
+      <div class="gala-acciones"><button type="button" id="regalo-seguir" hidden>Continuar</button></div>
+    </div>
+    <canvas id="regalo-lienzo" aria-hidden="true"></canvas>
+    <button type="button" id="regalo-sonido" class="gala-sonido" aria-pressed="false">🔊 Sonido</button>
+    <button type="button" id="regalo-saltar" class="gala-saltar" hidden>Saltar animación</button>
+  </dialog>
+
+  <script src="sonido.js"></script>
+  <script src="billete.js"></script>
+  <script src="plata.js"></script>
+  <script src="foco.js"></script>
+  <script src="cursos.js"></script>
+  <script src="regalo.js"></script>
   <script src="calendario.js"></script>
 </body>
 </html>

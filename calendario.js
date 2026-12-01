@@ -41,9 +41,9 @@
 
   const fechaDe = (dia) => `${ANIO}-12-${String(dia).padStart(2, "0")}`;
   // Las fechas AAAA-MM-DD se pueden comparar como texto.
-  const disponible = (dia) => ahora().fecha >= fechaDe(dia);
+  const disponible = (dia) => vistaPrevia || ahora().fecha >= fechaDe(dia);
 
-  const caducada = (dia) => ahora().fecha > fechaDe(dia);
+  const caducada = (dia) => !vistaPrevia && ahora().fecha > fechaDe(dia);
 
   // El correo se recuerda en este navegador; lo demás vive en el servidor.
   const memoria = {
@@ -55,7 +55,17 @@
   let abiertas = new Set();
   let diaDorado = null;
   let doradoEncontrado = false;
+  let diaPlata = null;
+  let plataEncontrados = 0;
+  let diaFoco = null;
+  let focoEncontrado = false;
+  let diaMes = null;
+  let mesEncontrados = 0;
+  let diaCurso = null;
+  let cursoGanado = null;
+  let cursosEncontrados = { antigravity: 0, ko: 0 };
   let premioFinal = null;
+  let vistaPrevia = false; // lo decide el servidor: todas las puertas abiertas para probar
   let mensajeCompartir = "";
 
   async function llamar(funcion, datos) {
@@ -75,7 +85,7 @@
     calendario.hidden = !correo;
     $("panel").hidden = !correo;
     $("sesion").hidden = !correo;
-    $("sesion-correo").textContent = correo || "";
+    $("sesion-correo").textContent = (correo || "") + (vistaPrevia ? " (vista previa)" : "");
   }
 
   async function entrar(valor) {
@@ -87,7 +97,17 @@
     abiertas = new Set(estado.abiertas);
     diaDorado = estado.dia_dorado;
     doradoEncontrado = estado.dorado_encontrado;
+    diaPlata = estado.dia_plata;
+    plataEncontrados = estado.plata_encontrados;
+    diaFoco = estado.dia_foco;
+    focoEncontrado = estado.foco_encontrado;
+    diaCurso = estado.dia_curso;
+    diaMes = estado.dia_mes;
+    mesEncontrados = estado.mes_encontrados;
+    cursoGanado = estado.curso_ganado;
+    cursosEncontrados = { antigravity: estado.antigravity_encontrados, ko: estado.ko_encontrados };
     premioFinal = estado.premio_final;
+    vistaPrevia = Boolean(estado.vista_previa);
     memoria.guardar(correo);
     mostrarSesion();
     pintar();
@@ -100,7 +120,17 @@
     abiertas = new Set();
     diaDorado = null;
     doradoEncontrado = false;
+    diaPlata = null;
+    plataEncontrados = 0;
+    diaFoco = null;
+    focoEncontrado = false;
+    diaCurso = null;
+    cursoGanado = null;
+    cursosEncontrados = { antigravity: 0, ko: 0 };
+    diaMes = null;
+    mesEncontrados = 0;
     premioFinal = null;
+    vistaPrevia = false;
     formato = crearFormato(ZONA_DISPOSITIVO);
     $("correo").value = "";
     mostrarSesion();
@@ -148,12 +178,6 @@
       : perdidas ? "El premio final pedía las 24, pero quedan sorpresas"
       : "Ábrelas todas y gana el premio final";
     $("ver-premio").hidden = !premioFinal;
-
-    $("ficha-oro").classList.toggle("tuyo", Boolean(diaDorado));
-    $("oro-titulo").textContent = diaDorado ? "🌟 ¡Es tuyo!" : "🎫 Billete dorado";
-    $("oro-texto").textContent = diaDorado ? `Lo encontraste en la puerta ${diaDorado}`
-      : doradoEncontrado ? "Alguien ya lo ha encontrado 🏆"
-      : "Sigue sin aparecer 👀";
   }
 
   function pintar() {
@@ -171,6 +195,11 @@
       boton.classList.toggle("abierta", abierta);
       boton.classList.toggle("hoy", esHoy);
       boton.classList.toggle("dorada", dia === diaDorado);
+      boton.classList.toggle("plateada", dia === diaPlata);
+      boton.classList.toggle("estelar", dia === diaFoco);
+      boton.classList.toggle("con-regalo", dia === diaMes);
+      boton.classList.toggle("con-ko", dia === diaCurso && cursoGanado === "ko");
+      boton.classList.toggle("con-anti", dia === diaCurso && cursoGanado === "antigravity");
 
       const situacion = !libre ? "bloqueado"
         : abierta ? "abierto"
@@ -204,10 +233,11 @@
   const sinMovimiento = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const esperar = (ms) => new Promise((listo) => setTimeout(listo, ms));
 
-  function confeti(boton, dorado) {
+  function confeti(boton, dorado, plateado) {
     const caja = boton.getBoundingClientRect();
     const colores = dorado
       ? ["#fff3c4", "#f3d581", "#dfb04f", "#b8862f"]
+      : plateado ? ["#ffffff", "#e8eefc", "#c3cde6", "#9fb4ff"]
       : ["#ffffff", "#ffffff", "#f6d9a6", "#1f4a3a", "#faf3e8"];
     for (let i = 0; i < (dorado ? 150 : 70); i++) {
       const trozo = crear("span", { className: "confeti" });
@@ -230,7 +260,7 @@
   }
 
   // La hoja de la puerta gira sobre su bisagra y deja ver la luz de dentro.
-  async function animarApertura(boton, dia, dorado) {
+  async function animarApertura(boton, dia, dorado, plateado) {
     if (sinMovimiento) return;
     const hueco = crear("span", { className: "hueco" });
     const hoja = crear("span", { className: "hoja", textContent: dia });
@@ -239,7 +269,7 @@
     boton.append(hueco, hoja);
     boton.classList.add("abriendose");
     await esperar(250);
-    confeti(boton, dorado);
+    confeti(boton, dorado, plateado);
     await esperar(850);
     hueco.remove();
     hoja.remove();
@@ -255,18 +285,42 @@
       return rechazar(boton, `Esta puerta solo se podía abrir el ${dia} de diciembre`);
     }
     if (abriendo) return;
+    sonidoDorado.preparar(); // el audio solo se puede activar durante el clic
     abriendo = true;
     boton.setAttribute("aria-busy", "true");
     try {
       // El servidor vuelve a comprobar la fecha antes de entregar la sorpresa.
       const datos = await llamar("abrir", { p_correo: correo, p_dia: dia });
       const esNueva = !abiertas.has(dia);
-      if (esNueva) await animarApertura(boton, dia, Boolean(datos.codigo_dorado));
+      if (esNueva) await animarApertura(boton, dia, Boolean(datos.codigo_dorado), Boolean(datos.codigo_plata));
       abiertas.add(dia);
       if (datos.codigo_dorado) diaDorado = dia;
+      if (datos.codigo_plata) diaPlata = dia;
+      if (datos.codigo_foco) diaFoco = dia;
+      focoEncontrado = datos.foco_encontrado;
+      if (datos.codigo_curso) {
+        diaCurso = dia;
+        cursoGanado = datos.curso;
+      }
+      cursosEncontrados = { antigravity: datos.antigravity_encontrados, ko: datos.ko_encontrados };
+      if (datos.codigo_mes) diaMes = dia;
+      mesEncontrados = datos.mes_encontrados;
+      plataEncontrados = datos.plata_encontrados;
       doradoEncontrado = datos.dorado_encontrado;
       premioFinal = datos.premio_final;
       pintar();
+      // La primera vez la celebración se ve entera; al repetirla se puede saltar.
+      if (datos.codigo_dorado) {
+        await celebrarBilleteDorado(datos.codigo_dorado, { saltable: !esNueva });
+      } else if (datos.codigo_foco) {
+        await celebrarFoco(datos.codigo_foco, { saltable: !esNueva });
+      } else if (datos.codigo_curso) {
+        await celebrarCurso(datos.curso, datos.codigo_curso, { saltable: !esNueva });
+      } else if (datos.codigo_mes) {
+        await celebrarRegalo(datos.codigo_mes, { saltable: !esNueva });
+      } else if (datos.codigo_plata) {
+        await celebrarBilletePlata(datos.codigo_plata, { saltable: !esNueva });
+      }
       mostrarSorpresa(dia, datos);
     } catch (error) {
       if (error.message === "dia_bloqueado") avisar("Esta puerta todavía no se puede abrir");
@@ -285,12 +339,26 @@
 
     $("boleto").hidden = !datos.codigo_dorado;
     $("boleto-codigo").textContent = datos.codigo_dorado || "";
+    $("boleto-plata").hidden = !datos.codigo_plata;
+    $("boleto-plata-codigo").textContent = datos.codigo_plata || "";
+    $("boleto-foco").hidden = !datos.codigo_foco;
+    $("boleto-foco-codigo").textContent = datos.codigo_foco || "";
+    $("boleto-mes").hidden = !datos.codigo_mes;
+    $("boleto-mes-codigo").textContent = datos.codigo_mes || "";
+    $("boleto-curso").hidden = !datos.codigo_curso;
+    $("boleto-curso").className = `boleto curso-${datos.curso}`;
+    $("boleto-curso-nombre").textContent = nombreCurso(datos.curso);
+    $("boleto-curso-codigo").textContent = datos.codigo_curso || "";
 
     const caja = $("ventana-contenido");
     caja.replaceChildren();
     if (datos.imagen) caja.append(crear("img", { src: datos.imagen, alt: datos.titulo }));
     if (datos.video) caja.append(crear("video", { src: datos.video, controls: true, playsInline: true }));
-    if (datos.texto) caja.append(crear("p", { textContent: datos.texto }));
+    if (datos.texto) {
+      // Los textos largos, como los cuentos, se muestran en formato de lectura.
+      const className = datos.texto.length > 350 ? "lectura" : "";
+      caja.append(crear("p", { textContent: datos.texto, className }));
+    }
     if (datos.enlace_url) {
       caja.append(crear("a", {
         href: datos.enlace_url,
@@ -304,7 +372,15 @@
     // El mensaje nunca incluye el código del billete.
     const seguidos = racha();
     mensajeCompartir = (datos.codigo_dorado
-      ? "🌟 ¡He encontrado el BILLETE DORADO en el Calendario de Adviento de Skool!"
+      ? "🌟 ¡He encontrado el BILLETE DORADO de 100 € en el Calendario de Adviento de Skool!"
+      : datos.codigo_foco
+      ? "🎬 ¡Me ha tocado EL FOCO en el Calendario de Adviento de Skool! ¡Voy a tener una mención en un vídeo de YouTube!"
+      : datos.codigo_curso
+      ? `🎓 ¡He ganado gratis el curso ${nombreCurso(datos.curso)} en el Calendario de Adviento de Skool!`
+      : datos.codigo_mes
+      ? "🎁 ¡Me ha tocado un mes gratis de Skool en el Calendario de Adviento!"
+      : datos.codigo_plata
+      ? "❄️ ¡Me ha tocado un BILLETE PLATEADO en el Calendario de Adviento de Skool! Acceso gratis a la Escuela Superior de IA."
       : `🎁 Puerta ${dia} del Calendario de Adviento de Skool: me ha tocado «${datos.titulo}». ¿Y a ti?`)
       + (seguidos > 1 ? `\n🔥 Llevo ${enDias(seguidos)}.` : "");
     prepararCompartir(true);
@@ -345,6 +421,10 @@
     $("ventana-dia").textContent = "24 de 24 puertas";
     $("ventana-titulo").textContent = "¡Lo has conseguido!";
     $("boleto").hidden = true;
+    $("boleto-plata").hidden = true;
+    $("boleto-foco").hidden = true;
+    $("boleto-curso").hidden = true;
+    $("boleto-mes").hidden = true;
     $("ventana-contenido").replaceChildren();
     mostrarPremio(premioFinal);
     prepararCompartir(false);
@@ -371,7 +451,7 @@
 
   // Al volver a la pestaña, trae lo que se haya abierto en otro dispositivo.
   document.addEventListener("visibilitychange", () => {
-    if (!document.hidden && correo) entrar(correo).catch(() => {});
+    if (!document.hidden && correo && !vistaPrevia) entrar(correo).catch(() => {});
   });
 
   const recordado = memoria.leer();
