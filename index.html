@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calendario de Adviento de Skool</title>
+  <meta name="theme-color" content="#b35a3c">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <canvas id="nieve" aria-hidden="true"></canvas>
+
+  <main>
+    <header>
+      <img class="retrato" src="imagenes/foto.png" width="720" height="1280" alt="Foto con traje de Papá Noel">
+      <h1>
+        Calendario de Adviento de
+        <span class="logo"><img src="imagenes/skool.jpg" alt="Skool"></span>
+      </h1>
+      <p class="subtitulo">Navidad 2026</p>
+      <p id="estado" class="estado" aria-live="polite"></p>
+    </header>
+
+    <form id="entrada" class="entrada" novalidate hidden>
+      <label for="correo">Entra con tu correo para ver tu calendario</label>
+      <div class="entrada-fila">
+        <input id="correo" type="email" autocomplete="email" placeholder="tu@correo.com" required>
+        <button type="submit">Entrar</button>
+      </div>
+      <p class="entrada-nota">Guardamos tu correo, tu zona horaria y tus puertas abiertas. Las puertas cambian a medianoche según tu hora. Usa siempre el mismo correo.</p>
+    </form>
+
+    <section id="panel" class="panel" aria-label="Tu progreso" hidden>
+      <div class="ficha">
+        <p id="racha-titulo" class="ficha-titulo"></p>
+        <p id="racha-texto" class="ficha-texto"></p>
+      </div>
+      <div class="ficha">
+        <p id="progreso-titulo" class="ficha-titulo"></p>
+        <p id="progreso-texto" class="ficha-texto"></p>
+        <progress id="progreso" max="24" value="0" aria-label="Puertas abiertas"></progress>
+        <button type="button" id="ver-premio" hidden>Ver mi premio</button>
+      </div>
+      <div id="ficha-oro" class="ficha">
+        <p id="oro-titulo" class="ficha-titulo"></p>
+        <p id="oro-texto" class="ficha-texto"></p>
+      </div>
+    </section>
+
+    <ol id="calendario" class="calendario" hidden></ol>
+
+    <p id="sesion" class="sesion" hidden>
+      <span id="sesion-correo"></span> · <button type="button" id="salir">Cambiar de correo</button>
+    </p>
+
+    <footer>Cada puerta solo se puede abrir su día. ¡Vuelve mañana!</footer>
+  </main>
+
+  <p id="aviso" class="aviso" role="status"></p>
+
+  <dialog id="ventana" aria-labelledby="ventana-titulo">
+    <button type="button" id="cerrar" class="cerrar" aria-label="Cerrar">×</button>
+    <div id="boleto" class="boleto" hidden>
+      <p class="boleto-marca">✦ Billete dorado ✦</p>
+      <p class="boleto-frase">Solo existe uno en toda la comunidad, y es tuyo.</p>
+      <p id="boleto-codigo" class="boleto-codigo"></p>
+      <p class="boleto-nota">Haz una captura y envíala por Skool para reclamarlo.</p>
+    </div>
+    <p id="ventana-dia" class="ventana-dia"></p>
+    <h2 id="ventana-titulo"></h2>
+    <div id="ventana-contenido" class="ventana-contenido"></div>
+    <div id="premio" class="premio" hidden></div>
+    <button type="button" id="compartir" class="compartir">Copiar para compartir en Skool</button>
+    <p id="compartir-estado" class="compartir-estado" role="status"></p>
+  </dialog>
+
+  <script src="calendario.js"></script>
+</body>
+</html>
