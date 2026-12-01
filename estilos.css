@@ -317,6 +317,15 @@ dialog h2 {
 .ficha button { margin-top: 10px; padding: 7px 16px; border: 0; border-radius: 99px; background: var(--crema); color: var(--tinta); font: inherit; font-size: .78rem; font-weight: 500; cursor: pointer; }
 .ficha.tuyo { border-color: #fff3c4; box-shadow: 0 0 22px rgba(246, 217, 166, .6); }
 
+/* Letrero del billete dorado */
+.letrero-oro {
+  grid-column: 1 / -1; padding: 16px 14px; border: 2px solid #fff3c4; border-radius: 16px;
+  background: linear-gradient(115deg, #b8862f 0%, #f3d581 28%, #fff3c4 42%, #dfb04f 58%, #f6dc8e 78%, #a97a26 100%);
+  background-size: 220% 100%; color: #4a3208; font-family: var(--titulo); font-weight: 600; font-size: 1.4rem; line-height: 1.25;
+  box-shadow: 0 0 24px rgba(246, 217, 166, .6); animation: destello 3.5s ease-in-out infinite alternate;
+}
+.letrero-oro.salido { background: rgba(61, 28, 18, .45); border-color: var(--oro); color: var(--crema); box-shadow: none; animation: none; }
+
 /* Lista de intriga: qué puede haber, sin desvelarlo todo */
 .tesoros { grid-column: 1 / -1; padding: 18px 14px; border: 1px solid var(--oro); border-radius: 16px; background: rgba(122, 52, 30, .3); }
 .tesoros-titulo { font-family: var(--titulo); font-weight: 600; font-size: 1.35rem; }

@@ -6,10 +6,10 @@ begin;
 delete from privado.miembros where true;
 
 -- Billete dorado sin ganador, con código nuevo y otro momento secreto
--- (del 5 al 22 de diciembre).
+-- (el 22 o el 23 de diciembre).
 update privado.billete_dorado set
-  sale_desde = (timestamp '2026-12-05 10:00'
-      + floor(random() * 18) * interval '1 day'
+  sale_desde = (timestamp '2026-12-22 10:00'
+      + floor(random() * 2) * interval '1 day'
       + random() * interval '12 hours') at time zone 'Europe/Madrid',
   codigo = 'ORO-' || upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 8)),
   ganador_id = null,

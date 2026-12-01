@@ -178,6 +178,12 @@
       : perdidas ? "El premio final pedía las 24, pero quedan sorpresas"
       : "Ábrelas todas y gana el premio final";
     $("ver-premio").hidden = !premioFinal;
+
+    // Solo dice si ha salido, nunca quién lo tiene ni cuándo sale.
+    $("letrero-oro").classList.toggle("salido", doradoEncontrado);
+    $("letrero-oro").textContent = doradoEncontrado
+      ? "🏆 El billete dorado de 100 € YA ha salido"
+      : "🎫 El billete dorado de 100 € todavía NO ha salido 👀";
   }
 
   function pintar() {
