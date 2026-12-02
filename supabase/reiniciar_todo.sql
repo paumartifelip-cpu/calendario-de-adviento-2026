@@ -37,17 +37,6 @@ update privado.foco set
   ganado_en = null
 where id = 1;
 
--- Los 6 premios de cursos, libres, con códigos y momentos nuevos (del 4 al 21).
-update privado.premios_curso set
-  sale_desde = (timestamp '2026-12-04 10:00' + ((id - 1) * 3 + floor(random() * 3)) * interval '1 day'
-      + random() * interval '12 hours') at time zone 'Europe/Madrid',
-  codigo = case curso when 'antigravity' then 'ANTI-' else 'KO-' end
-      || upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 8)),
-  ganador_id = null,
-  dia = null,
-  ganado_en = null
-where id between 1 and 6;
-
 -- Los 10 meses gratis, libres, con códigos y momentos nuevos (del 3 al 22).
 update privado.premios_mes set
   sale_desde = (timestamp '2026-12-03 10:00' + ((id - 1) * 2 + floor(random() * 2)) * interval '1 day'

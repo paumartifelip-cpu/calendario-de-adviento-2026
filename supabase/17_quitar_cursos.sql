@@ -1,0 +1,3 @@
+-- Aplicado como "quitar_cursos_gratis": el calendario es solo para personas de
+-- Skool, así que public.abrir() ya no reparte los cursos de Google Antigravity
+-- Premium ni "Diseño que te deja K.O.". Las tablas se conservan sin uso.
