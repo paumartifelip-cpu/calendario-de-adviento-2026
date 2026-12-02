@@ -19,3 +19,8 @@
 -- Premio 9: experiencia turística para 2 personas, regalo de Gaby (VAS Travel), en una
 -- de 16 ciudades. 12 meses para disfrutarla, con reserva previa y según disponibilidad.
 -- Uno solo, entre el 16 y el 22 de diciembre (aplicado como "premio_gaby_vas_travel").
+-- Premio 10: consultoría conjunta para organizar y planear las redes sociales en 2027,
+-- a cargo de Michelle Cano. Una sola, entre el 15 y el 22 de diciembre
+-- (aplicado como "premio_michelle_redes_2027").
+-- La consultoría de Michelle Cano tiene 30 plazas, repartidas entre el 3 y el 22 de
+-- diciembre (aplicado como "michelle_treinta_plazas").

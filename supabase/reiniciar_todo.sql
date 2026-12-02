@@ -145,6 +145,16 @@ update privado.premios_alumnos set
   ganado_en = null
 where clave = 'gaby';
 
+-- Las 30 plazas de la consultoría de Michelle Cano, libres, con códigos y momentos nuevos (del 3 al 22).
+update privado.premios_alumnos set
+  sale_desde = (timestamp '2026-12-03 10:00' + floor(random() * 20) * interval '1 day'
+      + random() * interval '12 hours') at time zone 'Europe/Madrid',
+  codigo = 'MICHELLE-' || upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 8)),
+  ganador_id = null,
+  dia = null,
+  ganado_en = null
+where clave = 'michelle';
+
 commit;
 
 -- Esperado: miembros = 0, puertas = 0, sorpresas = 24, billete_libre = true

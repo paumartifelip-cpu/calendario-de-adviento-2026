@@ -109,6 +109,11 @@
       compartir: "✈️ ¡Me ha tocado una experiencia turística para 2 personas, regalo de Gaby (VAS Travel), en el Calendario de Adviento de Skool!",
       celebrar: (codigo) => celebrarGaby(codigo),
     },
+    michelle: {
+      marca: "📲 Consultoría de redes sociales", frase: "Cómo organizar y planear tus redes sociales en 2027, a cargo de Michelle Cano",
+      compartir: "📲 ¡Me ha tocado una consultoría con Michelle Cano para organizar mis redes sociales en 2027 en el Calendario de Adviento de Skool!",
+      celebrar: (codigo) => celebrarMichelle(codigo),
+    },
   };
   let diaPlata = null;
   let diaFoco = null;
@@ -143,9 +148,12 @@
     $("sesion-correo").textContent = (correo || "") + (vistaPrevia ? " (vista previa)" : "");
   }
 
-  async function entrar(valor) {
+  // Con contraseña se puede registrar un correo nuevo; sin ella, solo entrar con uno ya registrado.
+  async function entrar(valor, clave) {
     const limpio = valor.trim().toLowerCase();
-    const estado = await llamar("entrar", { p_correo: limpio, p_zona: ZONA_DISPOSITIVO });
+    const estado = clave === undefined
+      ? await llamar("entrar", { p_correo: limpio, p_zona: ZONA_DISPOSITIVO })
+      : await llamar("entrar_con_clave", { p_correo: limpio, p_zona: ZONA_DISPOSITIVO, p_clave: clave });
     correo = limpio;
     desfase = Date.parse(estado.ahora) - Date.now();
     formato = crearFormato(estado.zona);
@@ -263,12 +271,13 @@
       boton.classList.toggle("hoy", esHoy);
       boton.classList.toggle("dorada", dia === diaDorado);
       boton.classList.toggle("con-cupon", dia === diaCupon);
+      boton.classList.toggle("con-hack", dia === DIAS && abierta && Boolean(premioFinal));
       boton.classList.toggle("con-silvia", dia === diaExtra && claveExtra === "silvia");
       boton.classList.toggle("con-ixaso", dia === diaExtra && claveExtra === "ixaso");
       boton.classList.toggle("con-hector", dia === diaExtra && claveExtra === "hector");
       boton.classList.toggle("con-pablo", dia === diaExtra && claveExtra === "pablo");
       boton.classList.toggle("con-jennifer", dia === diaExtra && claveExtra === "jennifer");
-      for (const clave of ["miguel", "henry", "fernando", "gaby"]) boton.classList.toggle(`con-${clave}`, dia === diaExtra && claveExtra === clave);
+      for (const clave of ["miguel", "henry", "fernando", "gaby", "michelle"]) boton.classList.toggle(`con-${clave}`, dia === diaExtra && claveExtra === clave);
       boton.classList.toggle("plateada", dia === diaPlata);
       boton.classList.toggle("estelar", dia === diaFoco);
       boton.classList.toggle("con-regalo", dia === diaMes);
@@ -405,8 +414,9 @@
         await EXTRAS[datos.extra.clave].celebrar(datos.extra.codigo, !esNueva);
       } else if (datos.codigo_plata) {
         await celebrarBilletePlata(datos.codigo_plata, { saltable: !esNueva });
-      } else if (esNueva && datos.cupon?.codigo) {
-        // Al volver a abrir la puerta no se repite: el cupón queda dentro de la sorpresa.
+      }
+      if (esNueva && datos.cupon?.codigo) {
+        // Puede llegar junto a otro premio. Al volver a abrir la puerta no se repite.
         await celebrarCupon(datos.cupon.codigo, () => textoCaducidad(datos.cupon.caduca));
       }
       // El servidor solo envía este premio a quien tiene las 24 puertas abiertas.
@@ -572,8 +582,16 @@
     const enviar = e.target.querySelector("button");
     enviar.disabled = true;
     try {
-      await entrar(campo.value);
+      await entrar(campo.value, $("clave").value);
+      $("clave").value = "";
     } catch (error) {
+      if (error.message === "contrasena_incorrecta") {
+        $("clave").focus();
+        avisar($("clave").value.trim()
+          ? "La contraseña no es correcta. La tienes en Skool"
+          : "Es tu primera vez: escribe la contraseña que está en Skool");
+        return;
+      }
       avisar(error.message === "correo_invalido"
         ? "Escribe un correo válido"
         : "No se ha podido entrar. Revisa tu conexión y prueba otra vez");

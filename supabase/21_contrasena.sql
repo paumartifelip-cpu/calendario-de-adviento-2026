@@ -1,0 +1,6 @@
+-- Aplicado como "contrasena_para_registrarse".
+-- Para registrar un correo nuevo hace falta la contraseña común de Skool (guardada solo en
+-- privado.ajustes, nunca en este repositorio). Quien ya está registrado entra sin ella.
+--   public.entrar(correo, zona)                  -> solo correos ya registrados
+--   public.entrar_con_clave(correo, zona, clave) -> registra si la clave es correcta
+-- Para cambiar la contraseña: update privado.ajustes set contrasena = '...' where id = 1;

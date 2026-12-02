@@ -47,9 +47,10 @@
       <label for="correo">Entra con tu correo para ver tu calendario</label>
       <div class="entrada-fila">
         <input id="correo" type="email" autocomplete="email" placeholder="tu@correo.com" required>
+        <input id="clave" type="password" autocomplete="off" placeholder="Contraseña de Skool" aria-label="Contraseña de Skool">
         <button type="submit">Entrar</button>
       </div>
-      <p class="entrada-nota">Guardamos tu correo, tu zona horaria y tus puertas abiertas. Los días cambian a medianoche según tu hora. Usa siempre el mismo correo.</p>
+      <p class="entrada-nota"><strong>Solo para miembros de Skool.</strong> La contraseña está en la comunidad y solo se pide la primera vez. Guardamos tu correo, tu zona horaria y tus puertas abiertas. Los días cambian a medianoche según tu hora. Usa siempre el mismo correo.</p>
     </form>
 
     <section id="panel" class="panel" aria-label="Tu progreso" hidden>
@@ -102,8 +103,8 @@
     </div>
     <div id="boleto-cupon" class="boleto cupon-boleto" hidden>
       <p class="boleto-marca">🎟️ Cupón exclusivo</p>
-      <p class="boleto-frase">Para regalar: la Escuela Superior de IA por 9 € (antes 290 €)</p>
-      <p class="boleto-nota">Regálaselo a alguien para que aprenda inteligencia artificial.</p>
+      <p class="boleto-frase">Regala inteligencia artificial: la Escuela Superior de IA por 9 € (antes 290 €)</p>
+      <p class="boleto-nota">Para ti o para quien tú quieras.</p>
       <p id="boleto-cupon-codigo" class="boleto-codigo"></p>
       <p id="boleto-cupon-cuenta" class="boleto-nota"></p>
     </div>
@@ -324,7 +325,7 @@
     <p class="cupon-intro dos" aria-hidden="true">Viene envuelto para regalo…</p>
     <div class="cupon-destello" aria-hidden="true"></div>
     <div class="cupon-escena">
-      <p class="cupon-regalo">🎁 Un cupón para regalar</p>
+      <p class="cupon-regalo">🎁 Regala inteligencia artificial</p>
       <div class="cupon-marco">
         <div class="cupon-ticket">
           <div class="cupon-lado" aria-hidden="true"><span>ESIA</span></div>
@@ -340,7 +341,7 @@
           <span class="mono">🎀</span>
         </div>
       </div>
-      <p class="cupon-para">💝 Regálaselo a alguien para que aprenda <strong>inteligencia artificial</strong> por solo 9 €</p>
+      <p class="cupon-para">💝 Para ti o para quien tú quieras: <strong>inteligencia artificial</strong> por solo 9 €</p>
       <p class="cupon-tiempo">⏳ Canjeable solo durante 24 horas<br><span id="cupon-cuenta"></span></p>
       <button type="button" id="cupon-copiar" class="cupon-copiar">Copiar código</button>
       <p id="cupon-aviso" class="cupon-aviso" role="status"></p>
@@ -577,6 +578,29 @@
     <button type="button" id="gaby-sonido" class="gala-sonido">🔊 Sonido</button>
   </dialog>
 
+  <dialog id="michelle" class="michelle" aria-labelledby="michelle-h">
+    <p class="mc-intro" aria-hidden="true">Tu móvil no para de sonar… 📱</p>
+    <div class="mc-cocina" aria-hidden="true">
+      <div class="mc-movil"><div class="mc-avisos"><span style="animation-delay:1.6s">❤️ A 1.200 personas les gusta</span><span style="animation-delay:2.1s">💬 Nuevo comentario</span><span style="animation-delay:2.6s">🔔 Tienes nuevos seguidores</span><span style="animation-delay:3.1s">🚀 Tu vídeo se está compartiendo</span></div></div>
+      <div class="mc-calendario"><p>2027</p><div class="mc-meses"><span style="animation-delay:3.90s">ENE</span><span style="animation-delay:4.05s">FEB</span><span style="animation-delay:4.20s">MAR</span><span style="animation-delay:4.35s">ABR</span><span style="animation-delay:4.50s">MAY</span><span style="animation-delay:4.65s">JUN</span><span style="animation-delay:4.80s">JUL</span><span style="animation-delay:4.95s">AGO</span><span style="animation-delay:5.10s">SEP</span><span style="animation-delay:5.25s">OCT</span><span style="animation-delay:5.40s">NOV</span><span style="animation-delay:5.55s">DIC</span></div></div>
+    </div>
+    <div class="mc-destello" aria-hidden="true"></div>
+    <div class="mc-escena">
+      <div class="mc-tarjeta">
+        <p class="mc-arriba">📲 Consultoría conjunta</p>
+        <h2 id="michelle-h">Tus redes sociales en 2027</h2>
+        <p class="mc-con">Aprende a organizarlas y planearlas</p>
+        <p class="mc-quien">con <strong>Michelle Cano</strong></p>
+        <p class="mc-sello">Plan 2027</p>
+        <p id="michelle-codigo" class="mc-codigo"></p>
+      </div>
+      <p class="mc-final">✨ ¡Tu 2027 empieza aquí! ✨</p>
+      <div class="gala-acciones"><button type="button" id="michelle-seguir" hidden>Continuar</button></div>
+    </div>
+    <canvas id="michelle-lienzo" aria-hidden="true"></canvas>
+    <button type="button" id="michelle-sonido" class="gala-sonido">🔊 Sonido</button>
+  </dialog>
+
   <script src="sonido.js"></script>
   <script src="billete.js"></script>
   <script src="plata.js"></script>
@@ -595,6 +619,7 @@
   <script src="henry.js"></script>
   <script src="fernando.js"></script>
   <script src="gaby.js"></script>
+  <script src="michelle.js"></script>
   <script src="calendario.js"></script>
 </body>
 </html>

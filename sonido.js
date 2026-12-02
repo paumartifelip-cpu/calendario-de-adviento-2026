@@ -612,6 +612,24 @@
     metales(a, s, en(9.4), [DO, SOL, DO5, MI5, SOL5], 1.6, 0.05);
   }
 
+  // Michelle: notificaciones del móvil, "me gusta" y un calendario que se completa.
+  function partituraMichelle(a, s, t0) {
+    const en = (seg) => t0 + seg;
+    [1.6, 2.1, 2.6, 3.1].forEach((t, i) => { campana(a, s, en(t), 1318.5 + i * 120, 0.15); campana(a, s, en(t + 0.12), 1760 + i * 120, 0.12); }); // avisos
+    for (let i = 0; i < 10; i++) nota(a, s, en(1.8 + i * 0.17), 900 + Math.random() * 600, 0.08, 0.06, "sine", 1600);                    // "me gusta"
+    for (let i = 0; i < 12; i++) { nota(a, s, en(3.9 + i * 0.15), 440 * 2 ** (i / 12), 0.12, 0.12, "triangle"); ruido(a, s, en(3.9 + i * 0.15), 0.03, 0.15, "bandpass", 3000, undefined, 0.002); } // los meses
+    ruido(a, s, en(5.8), 0.8, 0.22, "bandpass", 300, 6000, 0.75);
+    golpe(a, s, en(6.5), 0.7);
+    ruido(a, s, en(6.5), 2, 0.2, "highpass", 5000);
+    [[6.6, [DO, MI, SOL], 0.2], [6.86, [DO, MI, SOL], 0.2], [7.12, [SOL, DO5, MI5], 1.2]]
+      .forEach(([t, acorde, dur]) => metales(a, s, en(t), acorde, dur, 0.055));
+    golpe(a, s, en(7.4), 0.4);
+    [DO5, MI5, SOL5, DO6].forEach((f, i) => campana(a, s, en(8.2 + i * 0.12), f, 0.12));
+    golpe(a, s, en(8.8), 0.45);
+    golpe(a, s, en(9.4), 0.55);
+    metales(a, s, en(9.4), [DO, SOL, DO5, MI5, SOL5], 1.6, 0.05);
+  }
+
   // Hay que llamarla durante un clic: los móviles no dejan activar audio de otra forma.
   function preparar() {
     try {
@@ -628,10 +646,10 @@
     const limitador = ctx.createDynamicsCompressor(); // evita saturaciones
     volumen.gain.value = 0.8;
     volumen.connect(limitador).connect(ctx.destination);
-    const banda = { oro: partitura, plata: partituraPlata, foco: partituraFoco, ko: partituraKo, antigravity: partituraAntigravity, regalo: partituraRegalo, rumbo: partituraRumbo, cupon: partituraCupon, hackathon: partituraHackathon, silvia: partituraSilvia, ixaso: partituraIxaso, hector: partituraHector, pablo: partituraPablo, jennifer: partituraJennifer, miguel: partituraMiguel, henry: partituraHenry, fernando: partituraFernando, gaby: partituraGaby }[tipo];
+    const banda = { oro: partitura, plata: partituraPlata, foco: partituraFoco, ko: partituraKo, antigravity: partituraAntigravity, regalo: partituraRegalo, rumbo: partituraRumbo, cupon: partituraCupon, hackathon: partituraHackathon, silvia: partituraSilvia, ixaso: partituraIxaso, hector: partituraHector, pablo: partituraPablo, jennifer: partituraJennifer, miguel: partituraMiguel, henry: partituraHenry, fernando: partituraFernando, gaby: partituraGaby, michelle: partituraMichelle }[tipo];
     const t0 = ctx.currentTime + 0.05;
     banda(ctx, volumen, t0, letras);
-    if (["ixaso", "hector", "pablo", "jennifer", "miguel", "henry", "fernando", "gaby"].includes(tipo)) finalLargo(ctx, volumen, t0);
+    if (["ixaso", "hector", "pablo", "jennifer", "miguel", "henry", "fernando", "gaby", "michelle"].includes(tipo)) finalLargo(ctx, volumen, t0);
     return {
       silenciar(si) { volumen.gain.setTargetAtTime(si ? 0 : 0.8, ctx.currentTime, 0.03); },
       parar() {
@@ -641,5 +659,5 @@
     };
   }
 
-  window.sonidoDorado = { preparar, tocar, partitura, partituraPlata, partituraFoco, partituraKo, partituraAntigravity, partituraRegalo, partituraRumbo, partituraCupon, partituraHackathon, partituraSilvia, partituraIxaso, partituraHector, partituraPablo, partituraJennifer, partituraMiguel, partituraHenry, partituraFernando, partituraGaby };
+  window.sonidoDorado = { preparar, tocar, partitura, partituraPlata, partituraFoco, partituraKo, partituraAntigravity, partituraRegalo, partituraRumbo, partituraCupon, partituraHackathon, partituraSilvia, partituraIxaso, partituraHector, partituraPablo, partituraJennifer, partituraMiguel, partituraHenry, partituraFernando, partituraGaby, partituraMichelle };
 })();
