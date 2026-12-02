@@ -339,6 +339,30 @@ dialog h2 {
 .puerta.con-hack { background: linear-gradient(160deg, #0a1f2b, #101033); border-color: #34f5a4; color: #34f5a4; box-shadow: 0 0 20px rgba(52, 245, 164, .7); animation: none; }
 .puerta.con-hack .marca::after { content: "🚀"; }
 
+/* Premios en la portada, visibles antes de entrar */
+.portada-premios { margin: 26px auto 0; max-width: 760px; padding: 24px 16px 20px; border: 2px solid var(--oro); border-radius: 24px; background: rgba(61, 28, 18, .35); box-shadow: 0 0 40px rgba(246, 217, 166, .25); }
+.portada-premios h2 { font-family: var(--titulo); font-weight: 600; font-size: clamp(1.8rem, 6vw, 2.6rem); line-height: 1.1; }
+.portada-premios ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 16px; list-style: none; }
+.portada-premios li { display: inline-flex; align-items: center; gap: 7px; padding: 9px 15px; border-radius: 99px; background: var(--crema); color: var(--tinta); font-size: .92rem; font-weight: 500; box-shadow: 0 4px 12px rgba(61, 28, 18, .25); animation: portada-chip .5s cubic-bezier(.2, 1.5, .4, 1) both; }
+.portada-premios li span { font-size: 1.15rem; }
+.portada-premios li:first-child { background: linear-gradient(115deg, #c8922a, #ffe58a 35%, #fff8d6 50%, #f2c54a 70%); color: #3d2705; font-weight: 700; }
+.portada-premios li.mas { background: var(--pino); color: var(--crema); font-weight: 700; }
+.portada-premios p { margin-top: 14px; font-size: .9rem; opacity: .9; }
+.portada-premios li:nth-child(1) { animation-delay: 0.16s; }
+.portada-premios li:nth-child(2) { animation-delay: 0.22s; }
+.portada-premios li:nth-child(3) { animation-delay: 0.28s; }
+.portada-premios li:nth-child(4) { animation-delay: 0.34s; }
+.portada-premios li:nth-child(5) { animation-delay: 0.40s; }
+.portada-premios li:nth-child(6) { animation-delay: 0.46s; }
+.portada-premios li:nth-child(7) { animation-delay: 0.52s; }
+.portada-premios li:nth-child(8) { animation-delay: 0.58s; }
+.portada-premios li:nth-child(9) { animation-delay: 0.64s; }
+.portada-premios li:nth-child(10) { animation-delay: 0.70s; }
+.portada-premios li:nth-child(11) { animation-delay: 0.76s; }
+.portada-premios li:nth-child(12) { animation-delay: 0.82s; }
+.portada-premios li:nth-child(13) { animation-delay: 0.88s; }
+@keyframes portada-chip { from { opacity: 0; transform: translateY(12px) scale(.8); } }
+
 /* Lista de intriga: qué puede haber, sin desvelarlo todo */
 .tesoros { grid-column: 1 / -1; padding: 18px 14px; border: 1px solid var(--oro); border-radius: 16px; background: rgba(122, 52, 30, .3); }
 .tesoros-titulo { font-family: var(--titulo); font-weight: 600; font-size: 1.35rem; }
