@@ -3,7 +3,8 @@
 // El aro se anima con CSS; aquí solo se cambian el número y los estados.
 (() => {
   const SEGUNDOS = 10;
-  const INICIO = 900; // pequeña pausa antes de empezar a contar
+  const INTRO = 3400;          // la caja que se abre: «¡Aquí hay un premio!»
+  const INICIO = INTRO + 900;  // pequeña pausa antes de empezar a contar
   const $ = (id) => document.getElementById(id);
   const gala = $("prepara");
   const numero = $("prepara-numero");
@@ -17,10 +18,15 @@
 
     numero.textContent = SEGUNDOS;
     gala.classList.remove("ya", "final", "contando");
+    gala.classList.add("intro");
     listo.hidden = true;
     gala.showModal();
-    void gala.offsetWidth;          // reinicia la animación del aro
-    gala.classList.add("contando");
+    // Tras la caja, empieza la cuenta atrás (y la animación del aro).
+    relojes.push(setTimeout(() => {
+      gala.classList.remove("intro");
+      void gala.offsetWidth;
+      gala.classList.add("contando");
+    }, quieto ? 0 : INTRO));
 
     const audio = window.sonidoDorado?.tocar(0, "prepara");
     let silencio = false;
@@ -52,13 +58,13 @@
         numero.classList.add("cambia");
       }, INICIO + k * 1000));
     }
-    relojes.push(setTimeout(() => { listo.hidden = false; }, 2500));
+    relojes.push(setTimeout(() => { listo.hidden = false; }, INTRO + 2500));
 
     const alCancelar = (e) => e.preventDefault(); // Esc no lo salta: para eso está el botón
     function alCerrar() {
       relojes.forEach(clearTimeout);
       audio?.parar();
-      gala.classList.remove("contando");
+      gala.classList.remove("contando", "intro");
       botonSonido.removeEventListener("click", alternarSonido);
       listo.removeEventListener("click", acabar);
       gala.removeEventListener("cancel", alCancelar);

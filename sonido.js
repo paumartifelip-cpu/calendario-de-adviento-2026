@@ -673,7 +673,21 @@
 
   // Prepara tu móvil: un fondo suave que crece, un "tic" discreto por segundo,
   // notas ascendentes en los últimos segundos y un acorde brillante al final.
-  function partituraPrepara(a, s, t0) {
+  function partituraPrepara(a, s, inicio) {
+    // Intro (3,4 s): la caja cae, tiembla y se abre: «¡Aquí hay un premio!»
+    const yo = (seg) => inicio + seg;
+    golpe(a, s, yo(0.75), 0.45);                                                     // la caja aterriza
+    for (let i = 0; i < 8; i++) {                                                     // tiembla
+      ruido(a, s, yo(0.8 + i * 0.1), 0.06, 0.12, "bandpass", 1400, undefined, 0.003);
+      ruido(a, s, yo(0.8 + i * 0.1), 0.12, 0.08, "highpass", 7000, undefined, 0.003);  // cascabeles
+    }
+    nota(a, s, yo(1.5), 180, 0.22, 0.4, "sine", 900);                                // ¡pop!
+    golpe(a, s, yo(1.5), 0.5);
+    [1046.5, 1318.5, 1568, 2093, 2637].forEach((f, i) => campana(a, s, yo(1.55 + i * 0.08), f, 0.13));  // destellos
+    metales(a, s, yo(1.8), [DO, MI, SOL, DO5], 1.2, 0.05);                           // «¡Aquí hay un premio!»
+
+    // Después, la cuenta atrás de siempre
+    const t0 = inicio + 3.4;
     const en = (seg) => t0 + seg;
     [130.8, 196, 261.6].forEach((f, i) => nota(a, s, en(0.3), f, 10.8, 0.035 + i * 0.008, "triangle", f, 6));  // fondo
     nota(a, s, en(0.3), 60, 10.6, 0.05, "sawtooth", 240, 9);                                                       // tensión que sube
