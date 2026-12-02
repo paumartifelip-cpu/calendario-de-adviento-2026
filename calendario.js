@@ -419,6 +419,8 @@
         // Puede llegar junto a otro premio. Al volver a abrir la puerta no se repite.
         await celebrarCupon(datos.cupon.codigo, () => textoCaducidad(datos.cupon.caduca));
       }
+      // Las sorpresas de música tienen su propia animación la primera vez.
+      if (esNueva && datos.enlace_etiqueta === "Escuchar la canción") await celebrarMusica(datos.titulo);
       // El servidor solo envía este premio a quien tiene las 24 puertas abiertas.
       if (esNueva && datos.premio_final) await celebrarHackathon(codigoHackathon(datos.premio_final));
       mostrarSorpresa(dia, datos);

@@ -1,0 +1,7 @@
+-- Aplicado como "panel_de_ganadores": panel privado en /panel.html.
+-- * privado.ajustes.clave_admin: contraseña del panel, cifrada con bcrypt (nunca en este repositorio).
+-- * privado.entregas: códigos marcados como entregados.
+-- * public.panel_ganadores(clave) y public.marcar_entregado(clave, codigo, entregado):
+--   sin la contraseña correcta devuelven 'no_autorizado' (con una pausa para frenar intentos).
+-- Para cambiar la contraseña del panel:
+--   update privado.ajustes set clave_admin = extensions.crypt('NUEVA', extensions.gen_salt('bf', 10)) where id = 1;

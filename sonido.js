@@ -643,6 +643,34 @@
     metales(a, s, en(9.4), [DO, SOL, DO5, MI5, SOL5], 1.6, 0.05);
   }
 
+  // Música: «Jingle Bells» (melodía tradicional) con campanas, cascabeles y bajo.
+  function partituraMusica(a, s, t0) {
+    const en = (seg) => t0 + seg;
+    const N = { DO: 523.3, RE: 587.3, MI: 659.3, FA: 698.5, SOL: 784 };
+    const melodia = [
+      ["MI", 1], ["MI", 1], ["MI", 2], ["MI", 1], ["MI", 1], ["MI", 2],
+      ["MI", 1], ["SOL", 1], ["DO", 1.5], ["RE", 0.5], ["MI", 4],
+      ["FA", 1], ["FA", 1], ["FA", 1.5], ["FA", 0.5], ["FA", 1], ["MI", 1], ["MI", 1], ["MI", 0.5], ["MI", 0.5],
+      ["SOL", 1], ["SOL", 1], ["FA", 1], ["RE", 1], ["DO", 4],
+    ];
+    const pulso = 0.27;
+    let t = 0.8;
+    for (const [n, d] of melodia) {
+      campana(a, s, en(t), N[n], 0.16);
+      nota(a, s, en(t), N[n], pulso * d * 0.9, 0.08, "triangle");
+      t += pulso * d;
+    }
+    // bajo y cascabeles al ritmo
+    for (let k = 0; k < Math.floor((t - 0.8) / pulso); k++) {
+      const tk = 0.8 + k * pulso;
+      if (k % 2 === 0) nota(a, s, en(tk), k % 4 === 0 ? 130.8 : 196, 0.22, 0.14, "triangle");
+      ruido(a, s, en(tk + 0.02), 0.08, 0.1, "highpass", 7000, undefined, 0.003);
+    }
+    golpe(a, s, en(t), 0.5);
+    metales(a, s, en(t), [DO, MI, SOL, DO5], 1.4, 0.045);
+    destellos(a, s, en(t), en(t + 1.6), 0.12, 0.03);
+  }
+
   // Hay que llamarla durante un clic: los móviles no dejan activar audio de otra forma.
   function preparar() {
     try {
@@ -659,7 +687,7 @@
     const limitador = ctx.createDynamicsCompressor(); // evita saturaciones
     volumen.gain.value = 0.8;
     volumen.connect(limitador).connect(ctx.destination);
-    const banda = { oro: partitura, plata: partituraPlata, foco: partituraFoco, ko: partituraKo, antigravity: partituraAntigravity, regalo: partituraRegalo, rumbo: partituraRumbo, cupon: partituraCupon, hackathon: partituraHackathon, silvia: partituraSilvia, ixaso: partituraIxaso, hector: partituraHector, pablo: partituraPablo, jennifer: partituraJennifer, miguel: partituraMiguel, henry: partituraHenry, fernando: partituraFernando, gaby: partituraGaby, michelle: partituraMichelle }[tipo];
+    const banda = { oro: partitura, plata: partituraPlata, foco: partituraFoco, ko: partituraKo, antigravity: partituraAntigravity, regalo: partituraRegalo, rumbo: partituraRumbo, cupon: partituraCupon, hackathon: partituraHackathon, silvia: partituraSilvia, ixaso: partituraIxaso, hector: partituraHector, pablo: partituraPablo, jennifer: partituraJennifer, miguel: partituraMiguel, henry: partituraHenry, fernando: partituraFernando, gaby: partituraGaby, michelle: partituraMichelle, musica: partituraMusica }[tipo];
     const t0 = ctx.currentTime + 0.05;
     banda(ctx, volumen, t0, letras);
     if (["ixaso", "hector", "pablo", "jennifer", "miguel", "henry", "fernando", "gaby", "michelle"].includes(tipo)) finalLargo(ctx, volumen, t0);
@@ -672,5 +700,5 @@
     };
   }
 
-  window.sonidoDorado = { preparar, tocar, partitura, partituraPlata, partituraFoco, partituraKo, partituraAntigravity, partituraRegalo, partituraRumbo, partituraCupon, partituraHackathon, partituraSilvia, partituraIxaso, partituraHector, partituraPablo, partituraJennifer, partituraMiguel, partituraHenry, partituraFernando, partituraGaby, partituraMichelle };
+  window.sonidoDorado = { preparar, tocar, partitura, partituraPlata, partituraFoco, partituraKo, partituraAntigravity, partituraRegalo, partituraRumbo, partituraCupon, partituraHackathon, partituraSilvia, partituraIxaso, partituraHector, partituraPablo, partituraJennifer, partituraMiguel, partituraHenry, partituraFernando, partituraGaby, partituraMichelle, partituraMusica };
 })();

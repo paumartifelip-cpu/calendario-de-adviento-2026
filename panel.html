@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panel de ganadores</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --terracota: #b35a3c; --tinta: #3d1c12; --crema: #faf3e8; --oro: #f6d9a6; --pino: #1f4a3a; --linea: #ead9c4; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { min-height: 100vh; background: #f4ebdd; color: var(--tinta); font: 400 15px/1.5 Inter, system-ui, sans-serif; }
+    [hidden] { display: none !important; }
+    header { padding: 22px 16px; background: var(--terracota); color: var(--crema); text-align: center; }
+    h1 { font: 600 clamp(1.8rem, 6vw, 2.6rem)/1.1 "Cormorant Garamond", Georgia, serif; }
+    header p { margin-top: 4px; font-size: .85rem; opacity: .9; }
+    main { max-width: 1100px; margin: 0 auto; padding: 20px 16px 60px; }
+    .tarjeta { padding: 18px; border: 1px solid var(--linea); border-radius: 16px; background: #fff; }
+    #entrada { max-width: 420px; margin: 40px auto; text-align: center; }
+    #entrada input { width: 100%; margin: 14px 0 10px; padding: 12px 16px; border: 1px solid var(--linea); border-radius: 99px; font: inherit; }
+    button { padding: 10px 20px; border: 0; border-radius: 99px; background: var(--pino); color: #fff; font: 500 .9rem Inter, sans-serif; cursor: pointer; }
+    button.suave { background: var(--crema); color: var(--tinta); border: 1px solid var(--linea); }
+    #error { min-height: 1.4em; margin-top: 8px; color: #b91c1c; font-size: .85rem; }
+    .resumen { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+    .dato { padding: 14px; border-radius: 14px; background: #fff; border: 1px solid var(--linea); text-align: center; }
+    .dato b { display: block; font-size: 1.8rem; color: var(--terracota); }
+    .dato span { font-size: .8rem; }
+    .barra { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 22px 0 12px; }
+    .barra input { flex: 1 1 240px; padding: 11px 16px; border: 1px solid var(--linea); border-radius: 99px; font: inherit; background: #fff; }
+    h2 { margin: 26px 0 10px; font: 600 1.6rem "Cormorant Garamond", Georgia, serif; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--linea); border-radius: 14px; overflow: hidden; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--linea); text-align: left; vertical-align: top; font-size: .88rem; }
+    th { background: var(--crema); font-weight: 700; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; }
+    tr:last-child td { border-bottom: 0; }
+    td.codigo { font-family: ui-monospace, Menlo, monospace; font-weight: 700; white-space: nowrap; }
+    tr.hecho td { color: #6b7280; }
+    tr.hecho td.premio::before { content: "✅ "; }
+    .vacio { padding: 18px; color: #6b7280; text-align: center; }
+    .pend { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pend span { padding: 6px 12px; border-radius: 99px; background: #fff; border: 1px solid var(--linea); font-size: .85rem; }
+    .nota { margin-top: 8px; font-size: .8rem; color: #6b7280; }
+    @media (max-width: 720px) {
+      table, thead, tbody, tr, td { display: block; }
+      thead { display: none; }
+      tr { padding: 10px 12px; border-bottom: 1px solid var(--linea); }
+      td { padding: 2px 0; border: 0; }
+      td[data-et]::before { content: attr(data-et) ": "; font-weight: 700; font-size: .75rem; text-transform: uppercase; color: #8a6d5a; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Panel de ganadores</h1>
+    <p>Calendario de Adviento de Skool · Solo para Pau</p>
+  </header>
+  <main>
+    <form id="entrada" class="tarjeta">
+      <label for="clave"><b>Contraseña del panel</b></label>
+      <input id="clave" type="password" autocomplete="current-password" required>
+      <button type="submit">Entrar</button>
+      <p id="error" role="status"></p>
+    </form>
+
+    <div id="panel" hidden>
+      <div class="resumen" id="resumen"></div>
+      <div class="barra">
+        <input id="buscar" type="search" placeholder="Buscar por código o correo (por ejemplo, PLATA-…)">
+        <button type="button" id="recargar" class="suave">↻ Actualizar</button>
+        <button type="button" id="exportar" class="suave">⬇ Descargar CSV</button>
+        <button type="button" id="salir" class="suave">Salir</button>
+      </div>
+      <p class="nota" id="actualizado"></p>
+
+      <h2>🏆 Premios ganados</h2>
+      <table>
+        <thead><tr><th>Premio</th><th>Código</th><th>Correo</th><th>Puerta</th><th>Cuándo</th><th>Entregado</th></tr></thead>
+        <tbody id="premios"></tbody>
+      </table>
+
+      <h2>🚀 Hackathon (24 puertas)</h2>
+      <table>
+        <thead><tr><th>Correo</th><th>Código</th><th>Entregado</th></tr></thead>
+        <tbody id="hackathon"></tbody>
+      </table>
+
+      <h2>🎟️ Cupones de la Escuela Superior de IA</h2>
+      <table>
+        <thead><tr><th>Correo</th><th>Puerta</th><th>Recibido</th><th>Caduca</th></tr></thead>
+        <tbody id="cupones"></tbody>
+      </table>
+
+      <h2>⏳ Premios que aún no han salido</h2>
+      <div class="pend" id="pendientes"></div>
+    </div>
+  </main>
+
+  <script>
+  (() => {
+    // Solo la clave pública: sin la contraseña del panel, el servidor no devuelve nada.
+    const API = "https://qghlwktmnryxhhwuoifg.supabase.co/rest/v1/rpc/";
+    const API_KEY = "sb_publishable_jadt5Xi2w12auImNxyWXGA_clg-zbjG";
+    const $ = (id) => document.getElementById(id);
+    let clave = null;
+    let datos = null;
+
+    const recordar = {
+      leer() { try { return sessionStorage.getItem("panel-clave"); } catch { return null; } },
+      guardar(v) { try { sessionStorage.setItem("panel-clave", v); } catch { /* opcional */ } },
+      borrar() { try { sessionStorage.removeItem("panel-clave"); } catch { /* opcional */ } },
+    };
+
+    async function llamar(funcion, cuerpo) {
+      const r = await fetch(API + funcion, {
+        method: "POST",
+        headers: { apikey: API_KEY, "Content-Type": "application/json" },
+        body: JSON.stringify(cuerpo),
+      });
+      const texto = await r.text();
+      const json = texto ? JSON.parse(texto) : null;
+      if (!r.ok) throw new Error(json?.message || "error");
+      return json;
+    }
+
+    const fecha = (iso) => iso ? new Date(iso).toLocaleString("es-ES", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
+    const celda = (texto, etiqueta, clase) => {
+      const td = document.createElement("td");
+      td.textContent = texto ?? "";
+      if (etiqueta) td.dataset.et = etiqueta;
+      if (clase) td.className = clase;
+      return td;
+    };
+    const vacio = (tbody, columnas, texto) => {
+      const tr = document.createElement("tr");
+      const td = celda(texto, null, "vacio");
+      td.colSpan = columnas;
+      tr.append(td);
+      tbody.replaceChildren(tr);
+    };
+
+    function casilla(codigo, marcado) {
+      const td = celda("", "Entregado");
+      const input = document.createElement("input");
+      input.type = "checkbox";
+      input.checked = marcado;
+      input.setAttribute("aria-label", "Marcar " + codigo + " como entregado");
+      input.addEventListener("change", async () => {
+        input.disabled = true;
+        try {
+          await llamar("marcar_entregado", { p_clave: clave, p_codigo: codigo, p_entregado: input.checked });
+          input.closest("tr").classList.toggle("hecho", input.checked);
+        } catch {
+          input.checked = !input.checked;
+          alert("No se ha podido guardar. Prueba otra vez.");
+        } finally {
+          input.disabled = false;
+        }
+      });
+      td.append(input);
+      return td;
+    }
+
+    function pintar() {
+      const filtro = $("buscar").value.trim().toLowerCase();
+      const pasa = (...campos) => !filtro || campos.some((c) => String(c ?? "").toLowerCase().includes(filtro));
+      const r = datos.resumen;
+      $("resumen").innerHTML = "";
+      [[r.registrados, "personas registradas"], [r.puertas_abiertas, "puertas abiertas"], [datos.premios.length, "premios ganados"],
+       [datos.cupones.length, "cupones entregados"], [r.completaron_24, "han abierto las 24"]].forEach(([n, t]) => {
+        const div = document.createElement("div");
+        div.className = "dato";
+        div.innerHTML = "<b></b><span></span>";
+        div.querySelector("b").textContent = n;
+        div.querySelector("span").textContent = t;
+        $("resumen").append(div);
+      });
+      $("actualizado").textContent = "Actualizado: " + fecha(datos.ahora);
+
+      const premios = datos.premios.filter((p) => pasa(p.codigo, p.correo, p.premio));
+      if (!premios.length) vacio($("premios"), 6, filtro ? "Nada coincide con la búsqueda." : "Todavía no ha salido ningún premio.");
+      else $("premios").replaceChildren(...premios.map((p) => {
+        const tr = document.createElement("tr");
+        if (p.entregado) tr.className = "hecho";
+        tr.append(celda(p.premio, "Premio", "premio"), celda(p.codigo, "Código", "codigo"), celda(p.correo, "Correo"),
+          celda(p.dia, "Puerta"), celda(fecha(p.ganado_en), "Cuándo"), casilla(p.codigo, p.entregado));
+        return tr;
+      }));
+
+      const hack = datos.hackathon.filter((h) => pasa(h.codigo, h.correo));
+      if (!hack.length) vacio($("hackathon"), 3, filtro ? "Nada coincide con la búsqueda." : "Nadie ha completado todavía las 24 puertas.");
+      else $("hackathon").replaceChildren(...hack.map((h) => {
+        const tr = document.createElement("tr");
+        if (h.entregado) tr.className = "hecho";
+        tr.append(celda(h.correo, "Correo"), celda(h.codigo, "Código", "codigo"), casilla(h.codigo, h.entregado));
+        return tr;
+      }));
+
+      const cupones = datos.cupones.filter((c) => pasa(c.correo));
+      if (!cupones.length) vacio($("cupones"), 4, filtro ? "Nada coincide con la búsqueda." : "Todavía no se ha entregado ningún cupón.");
+      else $("cupones").replaceChildren(...cupones.map((c) => {
+        const tr = document.createElement("tr");
+        tr.append(celda(c.correo, "Correo"), celda(c.dia, "Puerta"), celda(fecha(c.entregado_en), "Recibido"), celda(fecha(c.caduca), "Caduca"));
+        return tr;
+      }));
+
+      $("pendientes").replaceChildren(...Object.entries(datos.pendientes).map(([k, n]) => {
+        const s = document.createElement("span");
+        s.textContent = `${k}: ${n}`;
+        return s;
+      }));
+    }
+
+    async function cargar() {
+      datos = await llamar("panel_ganadores", { p_clave: clave });
+      $("entrada").hidden = true;
+      $("panel").hidden = false;
+      pintar();
+    }
+
+    $("entrada").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("error").textContent = "Comprobando…";
+      clave = $("clave").value;
+      try {
+        await cargar();
+        recordar.guardar(clave);
+        $("clave").value = "";
+        $("error").textContent = "";
+      } catch (err) {
+        clave = null;
+        $("error").textContent = err.message === "no_autorizado" ? "Contraseña incorrecta." : "No se ha podido conectar. Prueba otra vez.";
+      }
+    });
+    $("buscar").addEventListener("input", () => datos && pintar());
+    $("recargar").addEventListener("click", () => cargar().catch(() => alert("No se ha podido actualizar.")));
+    $("salir").addEventListener("click", () => { recordar.borrar(); location.reload(); });
+    $("exportar").addEventListener("click", () => {
+      const filas = [["tipo", "premio", "codigo", "correo", "puerta", "fecha", "entregado"]];
+      datos.premios.forEach((p) => filas.push(["premio", p.premio, p.codigo, p.correo, p.dia, p.ganado_en, p.entregado ? "sí" : "no"]));
+      datos.hackathon.forEach((h) => filas.push(["hackathon", "Hackathon de IA", h.codigo, h.correo, 24, "", h.entregado ? "sí" : "no"]));
+      datos.cupones.forEach((c) => filas.push(["cupon", "Cupón Escuela Superior de IA", "", c.correo, c.dia, c.entregado_en, ""]));
+      const csv = filas.map((f) => f.map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(";")).join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" }));
+      a.download = "ganadores-" + new Date().toISOString().slice(0, 10) + ".csv";
+      a.click();
+    });
+
+    // Si ya entraste en esta pestaña, no vuelve a pedir la contraseña.
+    const guardada = recordar.leer();
+    if (guardada) { clave = guardada; cargar().catch(() => { clave = null; recordar.borrar(); }); }
+  })();
+  </script>
+</body>
+</html>

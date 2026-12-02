@@ -1,0 +1,4 @@
+-- Aplicado como "reparto_uniforme_tres_al_dia" (2 de diciembre).
+-- Los premios en juego (menos el dorado) se mezclan al azar y se asignan por turnos a los
+-- días 3 a 22: salen 3 al día del 3 al 20 y 2 los días 21 y 22. El dorado sale el 22 o el 23.
+-- (Ya no aplica reiniciar_todo.sql: el calendario está en marcha y borraría a los participantes.)

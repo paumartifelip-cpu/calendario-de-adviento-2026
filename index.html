@@ -84,6 +84,14 @@
         <button type="button" id="ver-premio" hidden>Ver mi premio</button>
       </div>
       <p id="letrero-oro" class="letrero-oro" role="status"></p>
+      <div class="ficha recordatorio">
+        <p class="ficha-titulo">🔔 ¿Te lo recuerdo cada día?</p>
+        <p class="ficha-texto">Añade un aviso a las 9:00 en tu calendario para no perder ninguna puerta.</p>
+        <div class="recordatorio-botones">
+          <a class="recordar" href="recordatorio.ics" download="recordatorio-calendario-adviento.ics">📅 Recordármelo cada día</a>
+          <a class="recordar google" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%F0%9F%8E%84%20Abre%20tu%20puerta%20de%20hoy&amp;dates=20261203T090000/20261203T091000&amp;recur=RRULE:FREQ%3DDAILY%3BUNTIL%3D20261224T235959&amp;details=Tu%20puerta%20del%20Calendario%20de%20Adviento%20de%20Skool%20te%20espera.%20Si%20no%20entras%20hoy%2C%20la%20pierdes.%20https%3A//calendario-de-adviento-2026.pages.dev/" target="_blank" rel="noopener">Usar Google Calendar</a>
+        </div>
+      </div>
     </section>
 
     <ol id="calendario" class="calendario" hidden></ol>
@@ -612,6 +620,20 @@
     <button type="button" id="michelle-sonido" class="gala-sonido">🔊 Sonido</button>
   </dialog>
 
+  <dialog id="musica" class="musica" aria-labelledby="musica-titulo">
+    <div class="ms-luces" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="ms-escena">
+      <p class="ms-arriba">🎶 Hoy toca música 🎶</p>
+      <div class="ms-disco" aria-hidden="true"><span>🎄</span></div>
+      <div class="ms-ecualizador" aria-hidden="true"><span style="animation-delay:0.00s"></span><span style="animation-delay:0.09s"></span><span style="animation-delay:0.18s"></span><span style="animation-delay:0.27s"></span><span style="animation-delay:0.36s"></span><span style="animation-delay:0.45s"></span><span style="animation-delay:0.54s"></span><span style="animation-delay:0.63s"></span><span style="animation-delay:0.72s"></span><span style="animation-delay:0.81s"></span><span style="animation-delay:0.90s"></span><span style="animation-delay:0.99s"></span></div>
+      <h2 id="musica-titulo" class="ms-titulo"></h2>
+      <p class="ms-texto">Sube el volumen y ponte en modo Navidad</p>
+      <div class="gala-acciones"><button type="button" id="musica-seguir" hidden>Ver mi sorpresa</button></div>
+    </div>
+    <canvas id="musica-lienzo" aria-hidden="true"></canvas>
+    <button type="button" id="musica-sonido" class="gala-sonido">🔊 Sonido</button>
+  </dialog>
+
   <script src="sonido.js"></script>
   <script src="billete.js"></script>
   <script src="plata.js"></script>
@@ -631,6 +653,7 @@
   <script src="fernando.js"></script>
   <script src="gaby.js"></script>
   <script src="michelle.js"></script>
+  <script src="musica.js"></script>
   <script src="calendario.js"></script>
 </body>
 </html>
