@@ -251,8 +251,8 @@
     // Solo dice si ha salido, nunca quién lo tiene ni cuándo sale.
     $("letrero-oro").classList.toggle("salido", doradoEncontrado);
     $("letrero-oro").textContent = doradoEncontrado
-      ? "🏆 ¡Ya ha salido algún billete dorado de 100 €!"
-      : "🎫 Todavía no ha salido ningún billete dorado de 100 € 👀";
+      ? "🏆 El billete dorado de 100 € YA ha salido"
+      : "🎫 El billete dorado de 100 € todavía NO ha salido 👀";
   }
 
   function pintar() {

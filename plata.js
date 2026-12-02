@@ -2,7 +2,7 @@
 // de nieve que se condensa en un rayo de luz y el billete que se despliega desde él.
 // Los tiempos de textos y billete están en estilos.css.
 (() => {
-  const DURACION = 18000;
+  const DURACION = 22000;
   const APERTURA = 6600; // momento en que se despliega el billete
   const PLATA = ["#ffffff", "#e8eefc", "#c3cde6", "#9fb4ff", "#7c76f5"];
   const SIMBOLOS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789#%&";
@@ -171,6 +171,8 @@
       for (let ms = 15500; ms < DURACION; ms += 600) {
         enMs(ms, () => explosion(innerWidth * azar(0.12, 0.88), innerHeight * azar(0.12, 0.6), 45, 8));
       }
+      enMs(18800, () => explosion(innerWidth / 2, innerHeight / 2, 160, 18));
+      enMs(20600, () => { explosion(innerWidth / 2, innerHeight / 2, 220, 22); navigator.vibrate?.([150, 60, 300]); }); // traca final
       enMs(DURACION, habilitar);
       cajaCodigo.style.visibility = "hidden";
     }

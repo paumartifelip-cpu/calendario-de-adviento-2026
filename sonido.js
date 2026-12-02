@@ -170,6 +170,19 @@
     [[15.5, 523.3], [15.72, 659.3], [15.94, 784], [16.16, 1046.5], [16.55, 987.8], [16.8, 1046.5]]
       .forEach(([t, f]) => campana(a, s, en(t), f, 0.16));
     metales(a, s, en(16.8), [261.6, 329.6, 392, 523.3], 2.4, 0.04);
+
+    // Tin, tin, tin plateado desde que se abre el billete hasta el final
+    destellos(a, s, en(6.9), en(21.8), 0.15, 0.03);
+    // El teléfono suena: «ring, ring»
+    [15.5, 16.4, 17.3].forEach((t) => {
+      for (let k = 0; k < 8; k++) nota(a, s, en(t + k * 0.05), k % 2 ? 1320 : 1660, 0.05, 0.07, "square");
+    });
+    // Traca final
+    golpe(a, s, en(18.8), 0.55);
+    golpe(a, s, en(20.6), 0.7);
+    aplausos(a, s, en(18.6), 3.4, 0.15);
+    metales(a, s, en(20.6), [DO, SOL, DO5, MI5, SOL5, DO6], 1.6, 0.05);
+    [1568, 2093, 2637, 3136].forEach((f, i) => campana(a, s, en(20.7 + i * 0.1), f, 0.12));
   }
 
   // "El Foco": plató de televisión, redoble, cuenta atrás, claqueta y público.

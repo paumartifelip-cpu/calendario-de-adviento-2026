@@ -5,7 +5,7 @@ begin;
 -- Borra todos los correos, sus puertas abiertas y la vista previa.
 delete from privado.miembros where true;
 
--- Los billetes dorados, sin ganador, con códigos nuevos y momentos secretos
+-- El billete dorado, sin ganador, con códigos nuevos y momentos secretos
 -- entre el 22 y el 23 de diciembre.
 update privado.billete_dorado set
   sale_desde = (timestamp '2026-12-22 10:00' + random() * interval '36 hours') at time zone 'Europe/Madrid',
@@ -13,17 +13,17 @@ update privado.billete_dorado set
   ganador_id = null,
   dia = null,
   ganado_en = null
-where id between 1 and 3;
+where id = 1;
 
--- Los 20 plateados (llamadas), libres, con códigos y momentos nuevos (uno al día, del 3 al 22).
+-- Los 3 plateados (llamadas), libres, con códigos y momentos nuevos (uno en cada tercio del mes).
 update privado.billetes_plata set
-  sale_desde = (timestamp '2026-12-03 10:00' + (id - 1) * interval '1 day'
+  sale_desde = (timestamp '2026-12-03 10:00' + ((id - 1) * 7 + floor(random() * 6)) * interval '1 day'
       + random() * interval '12 hours') at time zone 'Europe/Madrid',
   codigo = 'PLATA-' || upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 8)),
   ganador_id = null,
   dia = null,
   ganado_en = null
-where id between 1 and 20;
+where id between 1 and 3;
 
 -- El Foco, libre, con código y momento nuevos (del 7 al 21).
 update privado.foco set
