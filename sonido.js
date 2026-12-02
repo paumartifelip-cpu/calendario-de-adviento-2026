@@ -83,20 +83,56 @@
     // «¡Y es tuyo!»
     [DO5, MI5, SOL5, DO6].forEach((f, i) => campana(a, s, en(17.5 + i * 0.14), f));
 
-    // Aparecen los 100 €
-    golpe(a, s, en(18.7), 0.65);
-    metales(a, s, en(18.7), [SOL, DO5, MI5, SOL5], 1, 0.06);
-    for (let i = 0; i < 12; i++) campana(a, s, en(18.75 + i * 0.07), i % 2 ? 2637 : 1976, 0.06);
+    // Tin, tin, tin: campanillas durante todo el suspense y toda la celebración
+    destellos(a, s, en(1.5), en(10.8), 0.5, 0.022);
+    destellos(a, s, en(11.2), en(18.5), 0.16, 0.035);
+
+    // Contador de 0 a 100 €: un "tin" por cada salto, cada vez más agudo
+    for (let k = 1; k <= 20; k++) campana(a, s, en(18.7 + k * 0.105), 880 * 2 ** (k / 13), 0.1);
+    // ¡100 €!
+    golpe(a, s, en(20.95), 0.75);
+    metales(a, s, en(20.95), [SOL, DO5, MI5, SOL5], 1.3, 0.065);
+    for (let i = 0; i < 18; i++) campana(a, s, en(21 + i * 0.06), i % 2 ? 2637 : 1976, 0.07);
 
     // Un tintineo por cada letra del código, cada vez más agudo
-    for (let i = 0; i < letras; i++) campana(a, s, en(19.8 + i * 0.28), 700 * 2 ** (i / 12), 0.11);
-    ruido(a, s, en(21.8), 1.9, 0.2, "bandpass", 400, 6000, 1.8);
+    for (let i = 0; i < letras; i++) campana(a, s, en(21.6 + i * 0.22), 700 * 2 ** (i / 12), 0.11);
+    ruido(a, s, en(22.9), 1.9, 0.2, "bandpass", 400, 6000, 1.8);
+    destellos(a, s, en(21.4), en(30.5), 0.13, 0.035);
 
-    // 23,7 s: ¡Enhorabuena!
-    golpe(a, s, en(23.7), 0.65);
-    ruido(a, s, en(23.7), 2.8, 0.22, "highpass", 4000);
-    [[23.7, [DO5, MI5, SOL5], 0.25], [24, [DO5, MI5, SOL5], 0.25], [24.3, [DO, SOL, DO5, MI5, SOL5, DO6], 2.6]]
+    // 24,8 s: ¡Enhorabuena!
+    golpe(a, s, en(24.8), 0.65);
+    ruido(a, s, en(24.8), 2.8, 0.22, "highpass", 4000);
+    [[24.8, [DO5, MI5, SOL5], 0.25], [25.1, [DO5, MI5, SOL5], 0.25], [25.4, [DO, SOL, DO5, MI5, SOL5, DO6], 2.6]]
       .forEach(([t, acorde, dur]) => metales(a, s, en(t), acorde, dur, 0.055));
+
+    // Lluvia de monedas: muchas monedas que tintinean al caer, y traca final
+    for (let t = 25.6; t < 30.3; t += 0.07 + Math.random() * 0.09) {
+      const f = [2349, 2637, 3136, 3520][Math.floor(Math.random() * 4)];
+      nota(a, s, en(t), f, 0.18, 0.05, "square");
+      nota(a, s, en(t), f * 1.5, 0.3, 0.035, "sine");
+    }
+    aplausos(a, s, en(25), 5.5, 0.16);
+    golpe(a, s, en(28.6), 0.75);
+    metales(a, s, en(28.6), [DO, SOL, DO5, MI5, SOL5, DO6], 2.4, 0.055);
+    [DO6, MI5 * 2, SOL5 * 2, DO6 * 2].forEach((f, i) => campana(a, s, en(28.7 + i * 0.1), f, 0.13));
+  }
+
+  // Campanillas sueltas al azar entre "desde" y "hasta" (el "tin, tin, tin").
+  function destellos(a, s, desde, hasta, cada, vol) {
+    const escala = [1568, 1760, 2093, 2349, 2637, 3136, 3520];
+    for (let t = desde; t < hasta; t += cada * (0.6 + Math.random() * 0.8)) {
+      campana(a, s, t, escala[Math.floor(Math.random() * escala.length)], vol);
+    }
+  }
+
+  // Final más largo para las animaciones cortas: más campanillas, traca y aplausos.
+  function finalLargo(a, s, t0) {
+    const en = (seg) => t0 + seg;
+    destellos(a, s, en(10.6), en(14.2), 0.15, 0.03);
+    aplausos(a, s, en(11.5), 3.2, 0.13);
+    golpe(a, s, en(11.8), 0.5);
+    golpe(a, s, en(13.3), 0.65);
+    metales(a, s, en(13.3), [DO, SOL, DO5, MI5, SOL5, DO6], 2.2, 0.05);
   }
 
   // Billete plateado: cristalino y etéreo, distinto del dorado.
@@ -374,6 +410,208 @@
       .forEach(([t, acorde, dur]) => metales(a, s, en(t), acorde, dur, 0.055));
   }
 
+  // Silvia: olas, gaviotas, marimba por cada frase en inglés y una fanfarria alegre.
+  function partituraSilvia(a, s, t0) {
+    const en = (seg) => t0 + seg;
+    const ola = (t, dur, v) => ruido(a, s, en(t), dur, v, "bandpass", 350, 1800, dur * 0.45);
+    for (let t = 0; t < 15; t += 2.6) ola(t, 2.6, 0.13);
+    const gaviota = (t) => {
+      nota(a, s, en(t), 1500, 0.3, 0.08, "sine", 2300);
+      nota(a, s, en(t + 0.34), 2300, 0.4, 0.08, "sine", 1300);
+    };
+    [0.9, 4.4, 9.5].forEach(gaviota);
+    const marimba = (t, f) => { nota(a, s, en(t), f, 0.5, 0.2, "triangle"); nota(a, s, en(t), f * 4, 0.12, 0.06, "sine"); };
+    // una nota por cada globo con una frase
+    [[2, MI5], [3, SOL5], [4, DO5], [5, 880], [6, MI5], [6.8, SOL5], [7.4, DO6], [7.9, 1318.5]].forEach(([t, f]) => marimba(t, f));
+    nota(a, s, en(0.5), 392, 0.35, 0.18, "triangle"); // Hello!
+    nota(a, s, en(0.75), 523.3, 0.5, 0.2, "triangle");
+    // llega la postal
+    ruido(a, s, en(6.9), 0.9, 0.22, "bandpass", 300, 6000, 0.85);
+    nota(a, s, en(7.8), 180, 0.22, 0.45, "sine", 900);
+    golpe(a, s, en(7.8), 0.6);
+    ruido(a, s, en(7.8), 2.2, 0.2, "highpass", 5000);
+    aplausos(a, s, en(8), 3.2, 0.1);
+    [[7.95, [DO, MI, SOL], 0.2], [8.2, [DO, MI, SOL], 0.2], [8.45, [SOL, DO5, MI5], 1.1]]
+      .forEach(([t, acorde, dur]) => metales(a, s, en(t), acorde, dur, 0.055));
+    golpe(a, s, en(9.6), 0.45); // título
+    [DO5, MI5, SOL5, DO6].forEach((f, i) => campana(a, s, en(10.4 + i * 0.13), f));
+    for (let i = 0; i < 11; i++) campana(a, s, en(12.4 + i * 0.07), 700 * 2 ** (i / 12), 0.08);
+    golpe(a, s, en(14.8), 0.6);
+    [[14.8, [DO5, MI5, SOL5], 0.22], [15.06, [DO5, MI5, SOL5], 0.22], [15.32, [DO, SOL, DO5, MI5, SOL5, DO6], 2.2]]
+      .forEach(([t, acorde, dur]) => metales(a, s, en(t), acorde, dur, 0.05));
+    aplausos(a, s, en(14.7), 2.8, 0.14);
+  }
+
+  // Ixaso: cuenta atrás de año, tres "checks" y fanfarria (corta).
+  function partituraIxaso(a, s, t0) {
+    const en = (seg) => t0 + seg;
+    [130.8, 196].forEach((f) => nota(a, s, en(0.2), f, 6, 0.05, "triangle", f, 2));
+    for (let i = 0; i < 9; i++) nota(a, s, en(2.2 + i * 0.1), 300 + i * 70, 0.1, 0.14, "square"); // el contador del año
+    golpe(a, s, en(3.2), 0.5);
+    campana(a, s, en(3.25), 1318.5, 0.15);
+    [4.4, 5.2, 6].forEach((t, i) => { nota(a, s, en(t), 600 + i * 150, 0.12, 0.16, "square"); campana(a, s, en(t + 0.08), [MI5, SOL5, DO6][i], 0.12); });
+    ruido(a, s, en(5.8), 0.8, 0.2, "bandpass", 300, 6000, 0.75);
+    golpe(a, s, en(6.6), 0.65);
+    ruido(a, s, en(6.6), 2, 0.2, "highpass", 5000);
+    aplausos(a, s, en(6.8), 3.5, 0.13);
+    [[6.7, [DO, MI, SOL], 0.2], [6.96, [DO, MI, SOL], 0.2], [7.22, [SOL, DO5, MI5], 1.2]]
+      .forEach(([t, acorde, dur]) => metales(a, s, en(t), acorde, dur, 0.055));
+    golpe(a, s, en(7.4), 0.4);
+    [DO5, MI5, SOL5, DO6].forEach((f, i) => campana(a, s, en(8.2 + i * 0.12), f, 0.13));
+    golpe(a, s, en(9), 0.55);
+    metales(a, s, en(9), [DO, SOL, DO5, MI5, SOL5], 1.8, 0.05);
+  }
+
+  // Héctor: cuchillo, vaso que se llena, ritmo andino y fanfarria (corta).
+  function partituraHector(a, s, t0) {
+    const en = (seg) => t0 + seg;
+    [1.4, 1.9, 2.4, 2.9, 3.4].forEach((t, i) => {   // cada ingrediente cae al bol
+      nota(a, s, en(t + 0.5), 500 - i * 40, 0.18, 0.18, "sine", 120);
+      ruido(a, s, en(t + 0.52), 0.07, 0.25, "bandpass", 1800, undefined, 0.002);
+    });
+    ruido(a, s, en(4.3), 2, 0.16, "bandpass", 500, 1600, 1.6); // la chicha se sirve
+    [4.5, 4.7, 4.9, 5.1].forEach((t, i) => nota(a, s, en(t), 330 + i * 40, 0.25, 0.1, "triangle"));
+    // ritmo andino: notas pulsadas
+    [[5.6, SOL5], [5.8, MI5], [6, SOL5], [6.2, DO5]].forEach(([t, f]) => { nota(a, s, en(t), f, 0.28, 0.15, "triangle"); nota(a, s, en(t), f * 2, 0.1, 0.05, "sine"); });
+    ruido(a, s, en(6.4), 0.7, 0.2, "bandpass", 300, 6000, 0.65);
+    golpe(a, s, en(6.5), 0.65);
+    ruido(a, s, en(6.5), 2, 0.2, "highpass", 5000);
+    aplausos(a, s, en(6.7), 3.5, 0.13);
+    [[6.6, [DO, MI, SOL], 0.2], [6.86, [DO, MI, SOL], 0.2], [7.12, [SOL, DO5, MI5], 1.1]]
+      .forEach(([t, acorde, dur]) => metales(a, s, en(t), acorde, dur, 0.055));
+    golpe(a, s, en(7.4), 0.4);
+    [MI5, SOL5, DO6, MI5 * 2].forEach((f, i) => campana(a, s, en(8.2 + i * 0.12), f, 0.12));
+    golpe(a, s, en(9), 0.55);
+    metales(a, s, en(9), [DO, SOL, DO5, MI5, SOL5], 1.8, 0.05);
+  }
+
+  // Pablo: olla, sidra escanciada y gaita asturiana (corta).
+  function partituraPablo(a, s, t0) {
+    const en = (seg) => t0 + seg;
+    ruido(a, s, en(2.2), 2.4, 0.16, "highpass", 4000, undefined, 0.3);                 // la olla chisporrotea
+    [2.5, 2.9, 3.3, 3.8].forEach((t, i) => nota(a, s, en(t), 900 + i * 180, 0.1, 0.14, "square", 600)); // la tapa
+    ruido(a, s, en(4.5), 1.9, 0.18, "bandpass", 600, 3000, 1.4);                         // chorro de sidra
+    for (let i = 0; i < 10; i++) nota(a, s, en(5.2 + i * 0.1), 700 + (i % 4) * 160, 0.08, 0.07, "sine", 1400);
+    // gaita: bordón continuo y melodía
+    [110, 165].forEach((f) => nota(a, s, en(5.5), f, 5, 0.06, "sawtooth", f * 1.003, 0.3));
+    [[5.8, SOL5], [6.05, 880], [6.3, SOL5], [6.55, MI5]].forEach(([t, f]) => nota(a, s, en(t), f, 0.28, 0.1, "sawtooth", f, 0.03));
+    ruido(a, s, en(6.4), 0.7, 0.2, "bandpass", 300, 6000, 0.65);
+    golpe(a, s, en(6.5), 0.65);
+    ruido(a, s, en(6.5), 2, 0.2, "highpass", 5000);
+    aplausos(a, s, en(6.7), 3.5, 0.13);
+    [[6.6, [DO, MI, SOL], 0.2], [6.86, [DO, MI, SOL], 0.2], [7.12, [SOL, DO5, MI5], 1.1]]
+      .forEach(([t, acorde, dur]) => metales(a, s, en(t), acorde, dur, 0.055));
+    golpe(a, s, en(7.4), 0.4);
+    [DO5, MI5, SOL5, DO6].forEach((f, i) => campana(a, s, en(8.2 + i * 0.12), f, 0.12));
+    golpe(a, s, en(9), 0.55);
+    metales(a, s, en(9), [DO, SOL, DO5, MI5, SOL5], 1.8, 0.05);
+  }
+
+  // Jennifer: tiza en la pizarra, timbre de colegio y banda alemana ("um-pa-pa").
+  function partituraJennifer(a, s, t0) {
+    const en = (seg) => t0 + seg;
+    campana(a, s, en(0.3), 1568, 0.16); campana(a, s, en(0.55), 2093, 0.16);              // ¡Hallo!
+    [[1.8, 3.2], [3.2, 4.6], [4.6, 5.8]].forEach(([d, h]) => {                              // la tiza escribe
+      for (let t = d + 0.05; t < h - 0.2; t += 0.09) ruido(a, s, en(t), 0.05, 0.16, "bandpass", 2600 + Math.random() * 1200, undefined, 0.003);
+      nota(a, s, en(h - 0.1), 660, 0.2, 0.12, "triangle");
+    });
+    // banda alemana
+    [[5.2, DO, 0], [5.45, SOL, 1], [5.7, SOL, 1], [5.95, DO, 0], [6.2, SOL, 1], [6.45, SOL, 1]]
+      .forEach(([t, f, alto]) => nota(a, s, en(t), f * (alto ? 1 : 0.5), 0.22, alto ? 0.07 : 0.18, "sawtooth", f * (alto ? 1 : 0.5), 0.02));
+    ruido(a, s, en(5.8), 0.8, 0.22, "bandpass", 300, 6000, 0.75);
+    golpe(a, s, en(6.5), 0.7);
+    ruido(a, s, en(6.5), 2, 0.2, "highpass", 5000);
+    aplausos(a, s, en(6.7), 3.5, 0.13);
+    [[6.6, [DO, MI, SOL], 0.2], [6.86, [DO, MI, SOL], 0.2], [7.12, [SOL, DO5, MI5], 1.2]]
+      .forEach(([t, f, d]) => metales(a, s, en(t), f, d, 0.06));
+    golpe(a, s, en(7.4), 0.4);
+    [0, 0.5, 1, 1.5].forEach((o) => { nota(a, s, en(8.2 + o), 130.8, 0.22, 0.18, "sawtooth"); metales(a, s, en(8.45 + o), [SOL, DO5], 0.2, 0.035); });
+    golpe(a, s, en(8.8), 0.5);                       // sello «Sehr gut!»
+    campana(a, s, en(8.82), 2093, 0.2);               // timbre de colegio
+    [DO5, MI5, SOL5, DO6].forEach((f, i) => campana(a, s, en(9.4 + i * 0.12), f, 0.12));
+    golpe(a, s, en(9.9), 0.5);
+    metales(a, s, en(9.9), [DO, SOL, DO5, MI5, SOL5], 1.4, 0.05);
+  }
+
+  // Miguel: el trompo chisporrotea, el cuchillo corta y suena el mariachi.
+  function partituraMiguel(a, s, t0) {
+    const en = (seg) => t0 + seg;
+    for (let t = 1.4; t < 5.8; t += 0.06) ruido(a, s, en(t), 0.05, 0.1, "highpass", 5000, undefined, 0.003);   // chisporroteo
+    [3.3, 3.8, 4.3, 4.8].forEach((t) => { ruido(a, s, en(t - 0.05), 0.08, 0.3, "bandpass", 3000, undefined, 0.002); nota(a, s, en(t), 700, 0.2, 0.14, "triangle", 300); });
+    [[5.2, SOL, 0], [5.45, DO5, 0], [5.7, MI5, 1], [5.95, SOL5, 1], [6.2, MI5, 1]].forEach(([t, f]) => metales(a, s, en(t), [f], 0.22, 0.07));  // trompetas
+    [110, 146.8].forEach((f, i) => { for (let k = 0; k < 6; k++) nota(a, s, en(2 + k * 0.5 + i * 0.25), f, 0.28, 0.12, "triangle"); });          // guitarrón
+    ruido(a, s, en(5.8), 0.8, 0.22, "bandpass", 300, 6000, 0.75);
+    golpe(a, s, en(6.5), 0.7);
+    ruido(a, s, en(6.5), 2, 0.2, "highpass", 5000);
+    aplausos(a, s, en(6.7), 3.5, 0.13);
+    [[6.6, [DO, MI, SOL], 0.2], [6.86, [DO, MI, SOL], 0.2], [7.12, [SOL, DO5, MI5], 1.1]]
+      .forEach(([t, acorde, dur]) => metales(a, s, en(t), acorde, dur, 0.055));
+    golpe(a, s, en(7.4), 0.4);
+    [DO5, MI5, SOL5, DO6].forEach((f, i) => campana(a, s, en(8.2 + i * 0.12), f, 0.12));
+    golpe(a, s, en(8.8), 0.45);
+    golpe(a, s, en(9.4), 0.55);
+    metales(a, s, en(9.4), [DO, SOL, DO5, MI5, SOL5], 1.6, 0.05);
+  }
+
+  // Henry: granos que caen, café que se sirve y cumbia con guacharaca.
+  function partituraHenry(a, s, t0) {
+    const en = (seg) => t0 + seg;
+    for (let i = 0; i < 12; i++) { const t = 1.2 + i * 0.3 + 0.55; ruido(a, s, en(t), 0.05, 0.22, "bandpass", 1500 + (i % 3) * 500, undefined, 0.002); nota(a, s, en(t), 420, 0.08, 0.12, "sine", 200); }
+    ruido(a, s, en(4.2), 1.6, 0.14, "bandpass", 500, 1700, 1.3);
+    // cumbia: bajo, guacharaca y acordeón
+    for (let k = 0; k < 8; k++) { nota(a, s, en(4.4 + k * 0.25), k % 2 ? 98 : 73.4, 0.2, 0.18, "triangle"); ruido(a, s, en(4.4 + k * 0.25 + 0.12), 0.06, 0.18, "bandpass", 4500, undefined, 0.003); }
+    [[5.3, SOL5], [5.55, 880], [5.8, SOL5], [6.05, MI5]].forEach(([t, f]) => nota(a, s, en(t), f, 0.24, 0.09, "sawtooth", f, 0.03));
+    ruido(a, s, en(5.8), 0.8, 0.22, "bandpass", 300, 6000, 0.75);
+    golpe(a, s, en(6.5), 0.7);
+    ruido(a, s, en(6.5), 2, 0.2, "highpass", 5000);
+    aplausos(a, s, en(6.7), 3.5, 0.13);
+    [[6.6, [DO, MI, SOL], 0.2], [6.86, [DO, MI, SOL], 0.2], [7.12, [SOL, DO5, MI5], 1.1]]
+      .forEach(([t, acorde, dur]) => metales(a, s, en(t), acorde, dur, 0.055));
+    golpe(a, s, en(7.4), 0.4);
+    [DO5, MI5, SOL5, DO6].forEach((f, i) => campana(a, s, en(8.2 + i * 0.12), f, 0.12));
+    golpe(a, s, en(8.8), 0.45);
+    golpe(a, s, en(9.4), 0.55);
+    metales(a, s, en(9.4), [DO, SOL, DO5, MI5, SOL5], 1.6, 0.05);
+  }
+
+  // Fernando: olas, camarones que saltan al agua y arpa jarocha.
+  function partituraFernando(a, s, t0) {
+    const en = (seg) => t0 + seg;
+    for (let t = 0.3; t < 6; t += 2.4) ruido(a, s, en(t), 2.4, 0.13, "bandpass", 350, 1700, 1.1);
+    [2, 2.5, 3, 3.5, 4, 4.5, 5].forEach((t, i) => { nota(a, s, en(t), 900 + i * 60, 0.15, 0.1, "sine", 300); ruido(a, s, en(t + 0.85), 0.2, 0.22, "bandpass", 700, 200, 0.01); }); // salto y chapuzón
+    [DO5, MI5, SOL5, DO6, SOL5, MI5, DO5, SOL].forEach((f, i) => { nota(a, s, en(4.3 + i * 0.18), f, 0.4, 0.1, "triangle"); nota(a, s, en(4.3 + i * 0.18), f * 2, 0.12, 0.04, "sine"); }); // arpa
+    ruido(a, s, en(5.8), 0.8, 0.22, "bandpass", 300, 6000, 0.75);
+    golpe(a, s, en(6.5), 0.7);
+    ruido(a, s, en(6.5), 2, 0.2, "highpass", 5000);
+    aplausos(a, s, en(6.7), 3.5, 0.13);
+    [[6.6, [DO, MI, SOL], 0.2], [6.86, [DO, MI, SOL], 0.2], [7.12, [SOL, DO5, MI5], 1.1]]
+      .forEach(([t, acorde, dur]) => metales(a, s, en(t), acorde, dur, 0.055));
+    golpe(a, s, en(7.4), 0.4);
+    [DO5, MI5, SOL5, DO6].forEach((f, i) => campana(a, s, en(8.2 + i * 0.12), f, 0.12));
+    golpe(a, s, en(8.8), 0.45);
+    golpe(a, s, en(9.4), 0.55);
+    metales(a, s, en(9.4), [DO, SOL, DO5, MI5, SOL5], 1.6, 0.05);
+  }
+
+  // Gaby (VAS Travel): aviso de aeropuerto, avión que pasa y una bandera por país.
+  function partituraGaby(a, s, t0) {
+    const en = (seg) => t0 + seg;
+    [[0.4, 784], [0.75, 659.3], [1.1, 523.3]].forEach(([t, f]) => campana(a, s, en(t), f, 0.18)); // «ding, dong»
+    ruido(a, s, en(1.2), 2.4, 0.26, "bandpass", 200, 1600, 1.1);                                  // el avión pasa
+    nota(a, s, en(1.2), 90, 2.4, 0.09, "sawtooth", 140, 1);
+    [DO5, MI5, SOL5, DO6, SOL5, MI5, SOL5, DO6].forEach((f, i) => { nota(a, s, en(3.2 + i * 0.3), f, 0.3, 0.16, "triangle"); nota(a, s, en(3.2 + i * 0.3), f * 3, 0.08, 0.05, "sine"); });
+    ruido(a, s, en(5.8), 0.8, 0.22, "bandpass", 300, 6000, 0.75);
+    golpe(a, s, en(6.5), 0.7);
+    ruido(a, s, en(6.5), 2, 0.2, "highpass", 5000);
+    [[6.6, [DO, MI, SOL], 0.2], [6.86, [DO, MI, SOL], 0.2], [7.12, [SOL, DO5, MI5], 1.2]]
+      .forEach(([t, acorde, dur]) => metales(a, s, en(t), acorde, dur, 0.055));
+    golpe(a, s, en(7.4), 0.4);
+    [DO5, MI5, SOL5, DO6].forEach((f, i) => campana(a, s, en(8.2 + i * 0.12), f, 0.12));
+    golpe(a, s, en(8.8), 0.45);
+    golpe(a, s, en(9.4), 0.55);
+    metales(a, s, en(9.4), [DO, SOL, DO5, MI5, SOL5], 1.6, 0.05);
+  }
+
   // Hay que llamarla durante un clic: los móviles no dejan activar audio de otra forma.
   function preparar() {
     try {
@@ -390,8 +628,10 @@
     const limitador = ctx.createDynamicsCompressor(); // evita saturaciones
     volumen.gain.value = 0.8;
     volumen.connect(limitador).connect(ctx.destination);
-    const banda = { oro: partitura, plata: partituraPlata, foco: partituraFoco, ko: partituraKo, antigravity: partituraAntigravity, regalo: partituraRegalo, rumbo: partituraRumbo, cupon: partituraCupon, hackathon: partituraHackathon }[tipo];
-    banda(ctx, volumen, ctx.currentTime + 0.05, letras);
+    const banda = { oro: partitura, plata: partituraPlata, foco: partituraFoco, ko: partituraKo, antigravity: partituraAntigravity, regalo: partituraRegalo, rumbo: partituraRumbo, cupon: partituraCupon, hackathon: partituraHackathon, silvia: partituraSilvia, ixaso: partituraIxaso, hector: partituraHector, pablo: partituraPablo, jennifer: partituraJennifer, miguel: partituraMiguel, henry: partituraHenry, fernando: partituraFernando, gaby: partituraGaby }[tipo];
+    const t0 = ctx.currentTime + 0.05;
+    banda(ctx, volumen, t0, letras);
+    if (["ixaso", "hector", "pablo", "jennifer", "miguel", "henry", "fernando", "gaby"].includes(tipo)) finalLargo(ctx, volumen, t0);
     return {
       silenciar(si) { volumen.gain.setTargetAtTime(si ? 0 : 0.8, ctx.currentTime, 0.03); },
       parar() {
@@ -401,5 +641,5 @@
     };
   }
 
-  window.sonidoDorado = { preparar, tocar, partitura, partituraPlata, partituraFoco, partituraKo, partituraAntigravity, partituraRegalo, partituraRumbo, partituraCupon, partituraHackathon };
+  window.sonidoDorado = { preparar, tocar, partitura, partituraPlata, partituraFoco, partituraKo, partituraAntigravity, partituraRegalo, partituraRumbo, partituraCupon, partituraHackathon, partituraSilvia, partituraIxaso, partituraHector, partituraPablo, partituraJennifer, partituraMiguel, partituraHenry, partituraFernando, partituraGaby };
 })();

@@ -59,6 +59,57 @@
   let diaDorado = null;
   let doradoEncontrado = false;
   let diaCupon = null;
+  let diaExtra = null;
+  let claveExtra = null;
+  // Premios sugeridos por los estudiantes: cómo se presentan y qué animación usan.
+  const EXTRAS = {
+    silvia: {
+      marca: "🗣️ Clase de inglés", frase: "Clase personalizada con Silvia de Mar del Plata",
+      compartir: "🗣️ ¡Me ha tocado una clase de inglés personalizada con Silvia en el Calendario de Adviento de Skool!",
+      celebrar: (codigo, saltable) => celebrarSilvia(codigo, { saltable }),
+    },
+    ixaso: {
+      marca: "🎯 Sesión de objetivos 2027", frase: "90 minutos con Ixaso, desde el País Vasco",
+      compartir: "🎯 ¡Me ha tocado una sesión de 90 minutos con Ixaso para trabajar mis objetivos de 2027 en el Calendario de Adviento de Skool!",
+      celebrar: (codigo) => celebrarIxaso(codigo),
+    },
+    hector: {
+      marca: "🍽️ Vale para comer", frase: "Ceviche y chicha morada con Héctor en Lima, Perú",
+      compartir: "🍽️ ¡Me ha tocado un vale para comer ceviche y chicha morada con Héctor en Lima en el Calendario de Adviento de Skool!",
+      celebrar: (codigo) => celebrarHector(codigo),
+    },
+    pablo: {
+      marca: "👨‍🍳 Consultoría", frase: "30 minutos con Pablo, chef de Asturias",
+      compartir: "👨‍🍳 ¡Me ha tocado una consultoría de 30 minutos con Pablo, chef de Asturias, en el Calendario de Adviento de Skool!",
+      celebrar: (codigo) => celebrarPablo(codigo),
+    },
+    jennifer: {
+      marca: "🇩🇪 Clase de alemán", frase: "Clase de alemán con Jennifer",
+      compartir: "🇩🇪 ¡Me ha tocado una clase de alemán con Jennifer en el Calendario de Adviento de Skool! Sehr gut!",
+      celebrar: (codigo) => celebrarJennifer(codigo),
+    },
+    miguel: {
+      marca: "🌮 Cena de tacos", frase: "Tacos al pastor en Ciudad de México, a cargo de Miguel Espinosa",
+      compartir: "🌮 ¡Me ha tocado una cena de tacos al pastor en Ciudad de México con Miguel Espinosa en el Calendario de Adviento de Skool!",
+      celebrar: (codigo) => celebrarMiguel(codigo),
+    },
+    henry: {
+      marca: "☕ Café colombiano", frase: "1 kg de café colombiano, regalo de Henry",
+      compartir: "☕ ¡Me ha tocado 1 kg de café colombiano de Henry en el Calendario de Adviento de Skool!",
+      celebrar: (codigo) => celebrarHenry(codigo),
+    },
+    fernando: {
+      marca: "🦐 Camarones de Tampico", frase: "3 kg de camarones de Tampico, Tamaulipas, de Fernando",
+      compartir: "🦐 ¡Me han tocado 3 kg de camarones de Tampico, Tamaulipas, de Fernando en el Calendario de Adviento de Skool!",
+      celebrar: (codigo) => celebrarFernando(codigo),
+    },
+    gaby: {
+      marca: "✈️ Experiencia turística", frase: "Para 2 personas, en la ciudad que elijas · Regalo de Gaby (VAS Travel)",
+      detalle: "Ciudades: Ciudad de México, Cancún, Mérida, Guadalajara, Puebla, Boca del Río, Bogotá, Medellín, Buenos Aires, Mendoza, Santiago de Chile, Ciudad de Panamá, Madrid, Barcelona, París y Londres. Según la ciudad: autobús turístico, visita guiada o paseo en barco. Tienes 12 meses para disfrutarla, con reserva previa y según disponibilidad.",
+      compartir: "✈️ ¡Me ha tocado una experiencia turística para 2 personas, regalo de Gaby (VAS Travel), en el Calendario de Adviento de Skool!",
+      celebrar: (codigo) => celebrarGaby(codigo),
+    },
+  };
   let diaPlata = null;
   let diaFoco = null;
   let focoEncontrado = false;
@@ -102,6 +153,8 @@
     diaDorado = estado.dia_dorado;
     doradoEncontrado = estado.dorado_encontrado;
     diaCupon = estado.dia_cupon_recibido;
+    diaExtra = estado.dia_extra;
+    claveExtra = estado.clave_extra;
     diaPlata = estado.dia_plata;
     diaFoco = estado.dia_foco;
     focoEncontrado = estado.foco_encontrado;
@@ -126,6 +179,8 @@
     diaDorado = null;
     doradoEncontrado = false;
     diaCupon = null;
+    diaExtra = null;
+    claveExtra = null;
     diaPlata = null;
     diaFoco = null;
     focoEncontrado = false;
@@ -188,8 +243,8 @@
     // Solo dice si ha salido, nunca quién lo tiene ni cuándo sale.
     $("letrero-oro").classList.toggle("salido", doradoEncontrado);
     $("letrero-oro").textContent = doradoEncontrado
-      ? "🏆 El billete dorado de 100 € YA ha salido"
-      : "🎫 El billete dorado de 100 € todavía NO ha salido 👀";
+      ? "🏆 ¡Ya ha salido algún billete dorado de 100 €!"
+      : "🎫 Todavía no ha salido ningún billete dorado de 100 € 👀";
   }
 
   function pintar() {
@@ -208,6 +263,12 @@
       boton.classList.toggle("hoy", esHoy);
       boton.classList.toggle("dorada", dia === diaDorado);
       boton.classList.toggle("con-cupon", dia === diaCupon);
+      boton.classList.toggle("con-silvia", dia === diaExtra && claveExtra === "silvia");
+      boton.classList.toggle("con-ixaso", dia === diaExtra && claveExtra === "ixaso");
+      boton.classList.toggle("con-hector", dia === diaExtra && claveExtra === "hector");
+      boton.classList.toggle("con-pablo", dia === diaExtra && claveExtra === "pablo");
+      boton.classList.toggle("con-jennifer", dia === diaExtra && claveExtra === "jennifer");
+      for (const clave of ["miguel", "henry", "fernando", "gaby"]) boton.classList.toggle(`con-${clave}`, dia === diaExtra && claveExtra === clave);
       boton.classList.toggle("plateada", dia === diaPlata);
       boton.classList.toggle("estelar", dia === diaFoco);
       boton.classList.toggle("con-regalo", dia === diaMes);
@@ -311,6 +372,10 @@
       abiertas.add(dia);
       if (datos.codigo_dorado) diaDorado = dia;
       if (datos.cupon) diaCupon = dia;
+      if (datos.extra) {
+        diaExtra = dia;
+        claveExtra = datos.extra.clave;
+      }
       if (datos.codigo_plata) diaPlata = dia;
       if (datos.codigo_foco) diaFoco = dia;
       focoEncontrado = datos.foco_encontrado;
@@ -336,6 +401,8 @@
         await celebrarRegalo(datos.codigo_mes, { saltable: !esNueva });
       } else if (datos.codigo_rumbo) {
         await celebrarRumbo(datos.codigo_rumbo, { saltable: !esNueva });
+      } else if (datos.extra && EXTRAS[datos.extra.clave]) {
+        await EXTRAS[datos.extra.clave].celebrar(datos.extra.codigo, !esNueva);
       } else if (datos.codigo_plata) {
         await celebrarBilletePlata(datos.codigo_plata, { saltable: !esNueva });
       } else if (esNueva && datos.cupon?.codigo) {
@@ -387,6 +454,11 @@
     $("boleto").hidden = !datos.codigo_dorado;
     $("boleto-codigo").textContent = datos.codigo_dorado || "";
     mostrarCupon(datos.cupon);
+    $("boleto-extra").hidden = !datos.extra;
+    $("boleto-extra-codigo").textContent = datos.extra?.codigo || "";
+    $("boleto-extra-marca").textContent = EXTRAS[datos.extra?.clave]?.marca || "";
+    $("boleto-extra-frase").textContent = EXTRAS[datos.extra?.clave]?.frase || "";
+    $("boleto-extra-detalle").textContent = EXTRAS[datos.extra?.clave]?.detalle || "";
     $("boleto-plata").hidden = !datos.codigo_plata;
     $("boleto-plata-codigo").textContent = datos.codigo_plata || "";
     $("boleto-foco").hidden = !datos.codigo_foco;
@@ -428,9 +500,11 @@
       : datos.codigo_curso
       ? `🎓 ¡He ganado gratis el curso ${nombreCurso(datos.curso)} en el Calendario de Adviento de Skool!`
       : datos.codigo_mes
-      ? "🎁 ¡Me ha tocado un mes gratis de Skool en el Calendario de Adviento!"
+      ? "🎁 ¡Me ha tocado un mes gratis de Skool para regalar a un amigo o familiar en el Calendario de Adviento!"
       : datos.codigo_plata
       ? "❄️ ¡Me ha tocado un BILLETE PLATEADO en el Calendario de Adviento de Skool! Tengo una llamada con Pau."
+      : datos.extra && EXTRAS[datos.extra.clave]
+      ? EXTRAS[datos.extra.clave].compartir
       : datos.codigo_rumbo
       ? "🧭 ¡Me ha tocado una suscripción a Rumbo en el Calendario de Adviento de Skool!"
       : `🎁 Puerta ${dia} del Calendario de Adviento de Skool: me ha tocado «${datos.titulo}». ¿Y a ti?`)
@@ -479,6 +553,7 @@
     $("ventana-titulo").textContent = "¡Lo has conseguido!";
     $("boleto").hidden = true;
     mostrarCupon(null);
+    $("boleto-extra").hidden = true;
     $("boleto-plata").hidden = true;
     $("boleto-foco").hidden = true;
     $("boleto-curso").hidden = true;

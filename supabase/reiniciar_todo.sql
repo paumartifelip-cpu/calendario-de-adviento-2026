@@ -5,17 +5,15 @@ begin;
 -- Borra todos los correos, sus puertas abiertas y la vista previa.
 delete from privado.miembros where true;
 
--- Billete dorado sin ganador, con código nuevo y otro momento secreto
--- (el 22 o el 23 de diciembre).
+-- Los billetes dorados, sin ganador, con códigos nuevos y momentos secretos
+-- entre el 22 y el 23 de diciembre.
 update privado.billete_dorado set
-  sale_desde = (timestamp '2026-12-22 10:00'
-      + floor(random() * 2) * interval '1 day'
-      + random() * interval '12 hours') at time zone 'Europe/Madrid',
+  sale_desde = (timestamp '2026-12-22 10:00' + random() * interval '36 hours') at time zone 'Europe/Madrid',
   codigo = 'ORO-' || upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 8)),
   ganador_id = null,
   dia = null,
   ganado_en = null
-where id = 1;
+where id between 1 and 3;
 
 -- Los 20 plateados (llamadas), libres, con códigos y momentos nuevos (uno al día, del 3 al 22).
 update privado.billetes_plata set
@@ -56,6 +54,96 @@ update privado.premios_rumbo set
   dia = null,
   ganado_en = null
 where id between 1 and 5;
+
+-- La clase de inglés con Silvia, libre, con código y momento nuevos (del 8 al 20).
+update privado.premios_alumnos set
+  sale_desde = (timestamp '2026-12-08 10:00' + floor(random() * 13) * interval '1 day'
+      + random() * interval '12 hours') at time zone 'Europe/Madrid',
+  codigo = 'SILVIA-' || upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 8)),
+  ganador_id = null,
+  dia = null,
+  ganado_en = null
+where clave = 'silvia';
+
+-- La sesión con Ixaso, libre, con código y momento nuevos (del 10 al 21).
+update privado.premios_alumnos set
+  sale_desde = (timestamp '2026-12-10 10:00' + floor(random() * 12) * interval '1 day'
+      + random() * interval '12 hours') at time zone 'Europe/Madrid',
+  codigo = 'IXASO-' || upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 8)),
+  ganador_id = null,
+  dia = null,
+  ganado_en = null
+where clave = 'ixaso';
+
+-- El vale de Héctor (ceviche en Lima), libre, con código y momento nuevos (del 11 al 21).
+update privado.premios_alumnos set
+  sale_desde = (timestamp '2026-12-11 10:00' + floor(random() * 11) * interval '1 day'
+      + random() * interval '12 hours') at time zone 'Europe/Madrid',
+  codigo = 'HECTOR-' || upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 8)),
+  ganador_id = null,
+  dia = null,
+  ganado_en = null
+where clave = 'hector';
+
+-- La consultoría de Pablo (chef de Asturias), libre, con código y momento nuevos (del 12 al 22).
+update privado.premios_alumnos set
+  sale_desde = (timestamp '2026-12-12 10:00' + floor(random() * 11) * interval '1 day'
+      + random() * interval '12 hours') at time zone 'Europe/Madrid',
+  codigo = 'PABLO-' || upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 8)),
+  ganador_id = null,
+  dia = null,
+  ganado_en = null
+where clave = 'pablo';
+
+-- La clase de alemán de Jennifer, libre, con código y momento nuevos (del 13 al 21).
+update privado.premios_alumnos set
+  sale_desde = (timestamp '2026-12-13 10:00' + floor(random() * 9) * interval '1 day'
+      + random() * interval '12 hours') at time zone 'Europe/Madrid',
+  codigo = 'JENNIFER-' || upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 8)),
+  ganador_id = null,
+  dia = null,
+  ganado_en = null
+where clave = 'jennifer';
+
+-- La cena de tacos de Miguel, libre, con código y momento nuevos (del 14 al 22).
+update privado.premios_alumnos set
+  sale_desde = (timestamp '2026-12-14 10:00' + floor(random() * 9) * interval '1 day'
+      + random() * interval '12 hours') at time zone 'Europe/Madrid',
+  codigo = 'MIGUEL-' || upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 8)),
+  ganador_id = null,
+  dia = null,
+  ganado_en = null
+where clave = 'miguel';
+
+-- El café de Henry, libre, con código y momento nuevos (del 14 al 22).
+update privado.premios_alumnos set
+  sale_desde = (timestamp '2026-12-14 10:00' + floor(random() * 9) * interval '1 day'
+      + random() * interval '12 hours') at time zone 'Europe/Madrid',
+  codigo = 'HENRY-' || upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 8)),
+  ganador_id = null,
+  dia = null,
+  ganado_en = null
+where clave = 'henry';
+
+-- Los camarones de Fernando, libre, con código y momento nuevos (del 15 al 22).
+update privado.premios_alumnos set
+  sale_desde = (timestamp '2026-12-15 10:00' + floor(random() * 8) * interval '1 day'
+      + random() * interval '12 hours') at time zone 'Europe/Madrid',
+  codigo = 'FERNANDO-' || upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 8)),
+  ganador_id = null,
+  dia = null,
+  ganado_en = null
+where clave = 'fernando';
+
+-- La experiencia turística de Gaby (VAS Travel), libre, con código y momento nuevos (del 16 al 22).
+update privado.premios_alumnos set
+  sale_desde = (timestamp '2026-12-16 10:00' + floor(random() * 7) * interval '1 day'
+      + random() * interval '12 hours') at time zone 'Europe/Madrid',
+  codigo = 'GABY-' || upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 8)),
+  ganador_id = null,
+  dia = null,
+  ganado_en = null
+where clave = 'gaby';
 
 commit;
 

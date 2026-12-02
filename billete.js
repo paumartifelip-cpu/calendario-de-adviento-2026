@@ -1,7 +1,7 @@
-// Celebración a pantalla completa del billete dorado (unos 26 segundos).
+// Celebración a pantalla completa del billete dorado (unos 31 segundos).
 // Los tiempos de textos y billete están en estilos.css; aquí van las partículas.
 (() => {
-  const DURACION = 26000;
+  const DURACION = 31000;
   const DESTELLO = 11000; // momento en que aparece el billete
   const ORO = ["#fff7d1", "#ffe58a", "#f3cd5e", "#dfab35", "#b8862f", "#ffffff"];
   const gala = document.getElementById("gala");
@@ -21,12 +21,17 @@
     const letras = [...codigo].map((letra, i) => {
       const span = document.createElement("span");
       span.textContent = letra;
-      span.style.animationDelay = `${19.8 + i * 0.28}s`;
+      span.style.animationDelay = `${21.6 + i * 0.22}s`;
       return span;
     });
     const cajaCodigo = document.getElementById("gala-codigo");
     cajaCodigo.replaceChildren(...letras);
     cajaCodigo.setAttribute("aria-label", codigo);
+
+    // El premio se cuenta de 0 a 100 € (ver más abajo).
+    const cajaPremio = gala.querySelector(".gala-premio");
+    cajaPremio.classList.remove("lleno");
+    cajaPremio.textContent = quieto ? "100 €" : "0 €";
 
     boton.hidden = true;
     saltar.hidden = !saltable; // la primera vez se ve entera
@@ -89,6 +94,11 @@
         }
       }
 
+      // Al final, lluvia de monedas.
+      if (paso > 24800 && trozos.length < 760 && Math.random() < 0.45) {
+        trozos.push({ moneda: true, x: azar(0, innerWidth), y: -24, vx: azar(-0.4, 0.4), vy: azar(2, 4), peso: 0.03, vida: 520, r: azar(10, 18), giro: azar(0, 6) });
+      }
+
       for (const p of trozos) {
         p.vx *= 0.985;
         p.vy = p.vy * 0.985 + p.peso;
@@ -97,6 +107,25 @@
         p.giro += 0.12;
         p.vida--;
         ctx.globalAlpha = Math.max(0, Math.min(1, p.vida / 30));
+        if (p.moneda) { // moneda girando con el símbolo del euro
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.scale(Math.max(0.15, Math.abs(Math.cos(p.giro * 0.6))), 1);
+          ctx.fillStyle = "#f3cd5e";
+          ctx.strokeStyle = "#a97a26";
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.arc(0, 0, p.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = "#7a5410";
+          ctx.font = `700 ${p.r * 1.2}px sans-serif`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText("€", 0, 1);
+          ctx.restore();
+          continue;
+        }
         ctx.fillStyle = p.color;
         ctx.save();
         ctx.translate(p.x, p.y);
@@ -121,8 +150,11 @@
       enMs(DESTELLO, () => { centro(); navigator.vibrate?.([200, 80, 400]); });
       for (let ms = DESTELLO + 900; ms < DURACION; ms += 750) enMs(ms, cohete);
       enMs(14800, centro); // el título
-      enMs(18700, centro); // los 100 €
-      enMs(23700, () => { centro(); navigator.vibrate?.(300); }); // ¡Enhorabuena!
+      // Contador de 0 a 100 €, de cinco en cinco (cada salto suena "tin").
+      for (let k = 1; k <= 20; k++) enMs(18700 + k * 105, () => { cajaPremio.textContent = `${k * 5} €`; });
+      enMs(20950, () => { cajaPremio.classList.add("lleno"); centro(); centro(); navigator.vibrate?.([120, 50, 120, 50, 400]); });
+      enMs(24800, () => { centro(); navigator.vibrate?.(300); }); // ¡Enhorabuena!
+      enMs(28600, () => { centro(); cohete(); cohete(); cohete(); }); // traca final
       enMs(DURACION - 800, () => { cohete(); cohete(); cohete(); });
       enMs(DURACION, habilitar);
     }
@@ -140,6 +172,8 @@
       boton.removeEventListener("click", cerrar);
       saltar.removeEventListener("click", cerrar);
       ctx.clearRect(0, 0, lienzo.width, lienzo.height);
+      cajaPremio.classList.remove("lleno");
+      cajaPremio.textContent = "100 €";
       terminar();
     }
     gala.addEventListener("cancel", alCancelar);

@@ -1,0 +1,21 @@
+-- Aplicado como "premios_de_los_alumnos_silvia": premios sugeridos por los estudiantes.
+-- Tabla privado.premios_alumnos (una fila por unidad, con "clave"). Primer premio:
+-- una clase de inglés personalizada con Silvia de Mar del Plata, una sola en todo
+-- el mes (momento secreto entre el 8 y el 20 de diciembre). Para añadir otro premio
+-- de este tipo: insertar una fila con otra clave y crear su animación.
+-- abrir() lo reparte después del Foco (un premio normal por persona) y lo devuelve en "extra".
+-- Segundo premio de los estudiantes: sesión de 90 minutos con Ixaso (País Vasco)
+-- para trabajar los objetivos de 2027. Una sola, entre el 10 y el 21 de diciembre
+-- (aplicado como "premio_ixaso_sesion_2027"). entrar() devuelve además "clave_extra".
+-- Tercer premio: vale para comer ceviche y chicha morada con Héctor en Lima (Perú).
+-- Uno solo, entre el 11 y el 21 de diciembre (aplicado como "premio_hector_ceviche_lima").
+-- Cuarto premio: consultoría de 30 minutos con Pablo, chef de Asturias. Una sola,
+-- entre el 12 y el 22 de diciembre (aplicado como "premio_pablo_consultoria_chef").
+-- Quinto premio: clase de alemán con Jennifer. Una sola, entre el 13 y el 21 de diciembre
+-- (aplicado como "premio_jennifer_clase_aleman").
+-- Premios 6 a 8: cena de tacos al pastor en Ciudad de México (Miguel Espinosa), 1 kg de
+-- café colombiano (Henry) y 3 kg de camarones de Tampico, Tamaulipas (Fernando).
+-- Uno de cada, entre el 14 y el 22 de diciembre (aplicado como "premios_miguel_henry_fernando").
+-- Premio 9: experiencia turística para 2 personas, regalo de Gaby (VAS Travel), en una
+-- de 16 ciudades. 12 meses para disfrutarla, con reserva previa y según disponibilidad.
+-- Uno solo, entre el 16 y el 22 de diciembre (aplicado como "premio_gaby_vas_travel").

@@ -67,7 +67,7 @@
       <div class="tesoros">
         <p class="tesoros-titulo">Detrás de las puertas puede haber…</p>
         <ul>
-          <li>🎫 Billete dorado de 100 €</li>
+          <li>🎫 Billetes dorados de 100 €</li>
           <li>🥈 Billetes plateados</li>
           <li>🎁 Regalos</li>
           <li>✨ Y más cosas…</li>
@@ -90,7 +90,7 @@
     <button type="button" id="cerrar" class="cerrar" aria-label="Cerrar">×</button>
     <div id="boleto" class="boleto" hidden>
       <p class="boleto-marca">✦ Billete dorado ✦</p>
-      <p class="boleto-frase">¡Has ganado 100 €!<br>Solo existe uno en toda la comunidad.</p>
+      <p class="boleto-frase">¡Has ganado 100 €!<br>Un billete dorado de los que casi nadie encuentra.</p>
       <p id="boleto-codigo" class="boleto-codigo"></p>
       <p class="boleto-nota">Haz una captura y envíala por Skool para reclamarlo.</p>
     </div>
@@ -102,7 +102,8 @@
     </div>
     <div id="boleto-cupon" class="boleto cupon-boleto" hidden>
       <p class="boleto-marca">🎟️ Cupón exclusivo</p>
-      <p class="boleto-frase">Escuela Superior de IA: de 290 € a 9 €</p>
+      <p class="boleto-frase">Para regalar: la Escuela Superior de IA por 9 € (antes 290 €)</p>
+      <p class="boleto-nota">Regálaselo a alguien para que aprenda inteligencia artificial.</p>
       <p id="boleto-cupon-codigo" class="boleto-codigo"></p>
       <p id="boleto-cupon-cuenta" class="boleto-nota"></p>
     </div>
@@ -120,15 +121,22 @@
     </div>
     <div id="boleto-mes" class="boleto mes" hidden>
       <p class="boleto-marca">🎁 Tu regalo</p>
-      <p class="boleto-frase">Un mes gratis de nuestra comunidad de Skool</p>
+      <p class="boleto-frase">Un mes gratis de Skool para regalar a un amigo o familiar</p>
       <p id="boleto-mes-codigo" class="boleto-codigo"></p>
-      <p class="boleto-nota">Si no eres miembro, es para ti. Si ya lo eres, puedes regalarlo. Envía una captura por Skool.</p>
+      <p class="boleto-nota">Envía una captura por Skool y dinos a quién se lo regalas.</p>
     </div>
     <div id="boleto-rumbo" class="boleto rumbo-boleto" hidden>
       <p class="boleto-marca">🧭 Premio Rumbo</p>
       <p class="boleto-frase">Una suscripción a Rumbo</p>
       <p id="boleto-rumbo-codigo" class="boleto-codigo"></p>
       <p class="boleto-nota">Haz una captura y envíala por Skool para recibir tu suscripción.</p>
+    </div>
+    <div id="boleto-extra" class="boleto extra-boleto" hidden>
+      <p id="boleto-extra-marca" class="boleto-marca"></p>
+      <p id="boleto-extra-frase" class="boleto-frase"></p>
+      <p id="boleto-extra-codigo" class="boleto-codigo"></p>
+      <p id="boleto-extra-detalle" class="boleto-nota"></p>
+      <p class="boleto-nota">Haz una captura y envíala por Skool para organizar tu premio.</p>
     </div>
     <p id="ventana-dia" class="ventana-dia"></p>
     <h2 id="ventana-titulo"></h2>
@@ -140,17 +148,18 @@
 
   <dialog id="gala" class="gala" aria-labelledby="gala-titulo">
     <div class="gala-rayos" aria-hidden="true"></div>
+    <div class="gala-chispas" aria-hidden="true"><span style="left:44%;top:23%;font-size:26px;animation-delay:12.95s;animation-duration:1.19s">✦</span><span style="left:71%;top:16%;font-size:25px;animation-delay:12.75s;animation-duration:2.19s">✦</span><span style="left:30%;top:8%;font-size:16px;animation-delay:12.30s;animation-duration:1.18s">✦</span><span style="left:14%;top:74%;font-size:27px;animation-delay:11.18s;animation-duration:1.78s">✦</span><span style="left:31%;top:84%;font-size:34px;animation-delay:12.75s;animation-duration:1.17s">✦</span><span style="left:77%;top:54%;font-size:15px;animation-delay:13.93s;animation-duration:1.16s">✦</span><span style="left:20%;top:41%;font-size:27px;animation-delay:11.43s;animation-duration:1.24s">✦</span><span style="left:42%;top:75%;font-size:40px;animation-delay:13.05s;animation-duration:1.22s">✦</span><span style="left:76%;top:85%;font-size:20px;animation-delay:12.12s;animation-duration:1.76s">✦</span><span style="left:11%;top:76%;font-size:15px;animation-delay:12.86s;animation-duration:1.70s">✦</span><span style="left:71%;top:58%;font-size:38px;animation-delay:11.94s;animation-duration:1.80s">✦</span><span style="left:61%;top:50%;font-size:23px;animation-delay:11.75s;animation-duration:1.32s">✦</span><span style="left:34%;top:14%;font-size:32px;animation-delay:11.90s;animation-duration:1.69s">✦</span><span style="left:46%;top:61%;font-size:23px;animation-delay:12.83s;animation-duration:1.19s">✦</span><span style="left:68%;top:57%;font-size:19px;animation-delay:13.27s;animation-duration:1.28s">✦</span><span style="left:65%;top:57%;font-size:15px;animation-delay:13.89s;animation-duration:1.19s">✦</span><span style="left:74%;top:77%;font-size:39px;animation-delay:13.63s;animation-duration:1.48s">✦</span><span style="left:91%;top:48%;font-size:33px;animation-delay:12.49s;animation-duration:2.06s">✦</span><span style="left:11%;top:15%;font-size:22px;animation-delay:12.42s;animation-duration:1.90s">✦</span><span style="left:10%;top:43%;font-size:34px;animation-delay:12.73s;animation-duration:1.92s">✦</span><span style="left:60%;top:40%;font-size:36px;animation-delay:12.16s;animation-duration:1.90s">✦</span><span style="left:5%;top:63%;font-size:25px;animation-delay:11.50s;animation-duration:1.24s">✦</span><span style="left:10%;top:31%;font-size:38px;animation-delay:11.86s;animation-duration:1.99s">✦</span><span style="left:53%;top:54%;font-size:29px;animation-delay:11.24s;animation-duration:1.64s">✦</span><span style="left:73%;top:39%;font-size:18px;animation-delay:13.46s;animation-duration:2.14s">✦</span><span style="left:38%;top:57%;font-size:25px;animation-delay:13.05s;animation-duration:1.56s">✦</span><span style="left:32%;top:23%;font-size:16px;animation-delay:11.53s;animation-duration:1.38s">✦</span><span style="left:32%;top:5%;font-size:29px;animation-delay:13.49s;animation-duration:1.32s">✦</span><span style="left:39%;top:4%;font-size:18px;animation-delay:12.26s;animation-duration:1.54s">✦</span><span style="left:75%;top:44%;font-size:18px;animation-delay:13.07s;animation-duration:1.72s">✦</span></div>
     <div class="gala-orbe" aria-hidden="true"></div>
     <canvas id="gala-lienzo" aria-hidden="true"></canvas>
     <div class="gala-destello" aria-hidden="true"></div>
     <p class="gala-intro uno" aria-hidden="true">Un momento…</p>
     <p class="gala-intro dos" aria-hidden="true">Algo está brillando detrás de tu puerta…</p>
-    <p class="gala-intro tres" aria-hidden="true">Entre toda la comunidad, solo una persona puede encontrarlo…</p>
+    <p class="gala-intro tres" aria-hidden="true">Entre toda la comunidad, no todos lo encontrarán…</p>
     <div class="gala-escena">
       <div class="gala-billete">
         <p class="gala-arriba">✦ Calendario de Adviento de Skool ✦</p>
         <h2 id="gala-titulo"><span>Billete</span> <span>Dorado</span></h2>
-        <p class="gala-frase">Solo existe uno en toda la comunidad.<br><strong>¡Y es tuyo!</strong></p>
+        <p class="gala-frase">No todos pueden encontrarlo.<br><strong>¡Y es tuyo!</strong></p>
         <p class="gala-premio">100 €</p>
         <p id="gala-codigo" class="gala-codigo"></p>
       </div>
@@ -239,12 +248,11 @@
     <div class="regalo-destello" aria-hidden="true"></div>
     <div class="regalo-escena">
       <div class="regalo-tarjeta">
-        <p class="regalo-marca">✦ Un regalo para compartir ✦</p>
+        <p class="regalo-marca">✦ Un regalo para alguien especial ✦</p>
         <h2 id="regalo-h">1 mes gratis</h2>
         <p class="regalo-donde">en nuestra comunidad de <img src="imagenes/skool.jpg" alt="Skool"></p>
         <div class="regalo-opciones">
-          <p class="regalo-opcion a"><strong>¿Aún no eres miembro?</strong>Este mes es para ti 🙌</p>
-          <p class="regalo-opcion b"><strong>¿Ya eres miembro?</strong>Regálaselo a quien quieras 💝</p>
+          <p class="regalo-opcion b"><strong>💝 Para regalar a un amigo o familiar</strong>Elige a quién se lo das: invítale a entrar gratis un mes</p>
         </div>
         <p id="regalo-codigo" class="regalo-codigo"></p>
       </div>
@@ -312,11 +320,11 @@
 
   <dialog id="cupon" class="cupon" aria-labelledby="cupon-h">
     <div class="cupon-rayos" aria-hidden="true"></div>
-    <p class="cupon-intro uno" aria-hidden="true">Espera… hoy hay algo solo para ti</p>
+    <p class="cupon-intro uno" aria-hidden="true">Espera… hoy tienes algo para regalar</p>
     <p class="cupon-intro dos" aria-hidden="true">Viene envuelto para regalo…</p>
     <div class="cupon-destello" aria-hidden="true"></div>
     <div class="cupon-escena">
-      <p class="cupon-regalo">🎁 Tu cupón de regalo</p>
+      <p class="cupon-regalo">🎁 Un cupón para regalar</p>
       <div class="cupon-marco">
         <div class="cupon-ticket">
           <div class="cupon-lado" aria-hidden="true"><span>ESIA</span></div>
@@ -332,6 +340,7 @@
           <span class="mono">🎀</span>
         </div>
       </div>
+      <p class="cupon-para">💝 Regálaselo a alguien para que aprenda <strong>inteligencia artificial</strong> por solo 9 €</p>
       <p class="cupon-tiempo">⏳ Canjeable solo durante 24 horas<br><span id="cupon-cuenta"></span></p>
       <button type="button" id="cupon-copiar" class="cupon-copiar">Copiar código</button>
       <p id="cupon-aviso" class="cupon-aviso" role="status"></p>
@@ -367,6 +376,207 @@
     <button type="button" id="hack-saltar" class="gala-saltar" hidden>Saltar animación</button>
   </dialog>
 
+  <dialog id="silvia" class="silvia" aria-labelledby="silvia-h">
+    <div class="sv-sol" aria-hidden="true"></div>
+    <div class="sv-globos" aria-hidden="true"><span style="left:8%;animation-delay:2.0s">Hello!</span><span style="left:70%;animation-delay:3.0s">Thank you</span><span style="left:30%;animation-delay:4.0s">How are you?</span><span style="left:78%;animation-delay:5.0s">Let's talk!</span><span style="left:14%;animation-delay:6.0s">Welcome</span><span style="left:58%;animation-delay:6.8s">Great job!</span><span style="left:40%;animation-delay:7.4s">See you soon</span><span style="left:84%;animation-delay:7.9s">Good morning</span></div>
+    <p class="sv-intro uno" aria-hidden="true">Hello!</p>
+    <p class="sv-intro dos" aria-hidden="true">Alguien quiere hablar contigo…</p>
+    <div class="sv-olas" aria-hidden="true"><span class="ola a"></span><span class="ola b"></span></div>
+    <div class="sv-destello" aria-hidden="true"></div>
+    <div class="sv-escena">
+      <div class="sv-postal">
+        <p class="sv-sello" aria-hidden="true">🌊</p>
+        <p class="sv-arriba">Postal desde Mar del Plata</p>
+        <h2 id="silvia-h">Clase de inglés personalizada</h2>
+        <p class="sv-con">con <strong>Silvia</strong></p>
+        <p class="sv-solo">Una clase uno a uno, solo para ti</p>
+        <p id="silvia-codigo" class="sv-codigo"></p>
+      </div>
+      <p class="sv-unico">Solo toca a un estudiante en todo el mes</p>
+      <p class="sv-final">🗣️ ¡Good luck! ✨</p>
+      <div class="gala-acciones"><button type="button" id="silvia-seguir" hidden>Continuar</button></div>
+    </div>
+    <canvas id="silvia-lienzo" aria-hidden="true"></canvas>
+    <button type="button" id="silvia-sonido" class="gala-sonido">🔊 Sonido</button>
+    <button type="button" id="silvia-saltar" class="gala-saltar" hidden>Saltar animación</button>
+  </dialog>
+
+  <dialog id="ixaso" class="ixaso" aria-labelledby="ixaso-h">
+    <p class="ix-intro" aria-hidden="true">Este año se acaba…</p>
+    <div class="ix-anio" aria-hidden="true"><span class="viejo">2026</span><span class="nuevo">2027</span></div>
+    <ul class="ix-metas" aria-hidden="true"><li>Mi meta número 1</li><li>Mi meta número 2</li><li>Mi meta número 3</li></ul>
+    <div class="ix-destello" aria-hidden="true"></div>
+    <div class="ix-escena">
+      <div class="ix-billete">
+        <p class="ix-arriba">★ Sesión exclusiva ★</p>
+        <h2 id="ixaso-h">Objetivos 2027</h2>
+        <p class="ix-con">con <strong>Ixaso</strong> · desde el País Vasco</p>
+        <p class="ix-sello">90 minutos</p>
+        <p id="ixaso-codigo" class="ix-codigo"></p>
+      </div>
+      <p class="ix-unico">Solo hay una en toda la comunidad</p>
+      <div class="gala-acciones"><button type="button" id="ixaso-seguir" hidden>Continuar</button></div>
+    </div>
+    <canvas id="ixaso-lienzo" aria-hidden="true"></canvas>
+    <button type="button" id="ixaso-sonido" class="gala-sonido">🔊 Sonido</button>
+  </dialog>
+
+  <dialog id="hector" class="hector" aria-labelledby="hector-h">
+    <p class="hc-intro" aria-hidden="true">¿Tienes hambre?</p>
+    <div class="hc-cocina" aria-hidden="true">
+      <div class="hc-ingredientes"><span style="left:30%;animation-delay:1.4s">🐟</span><span style="left:62%;animation-delay:1.9s">🍋</span><span style="left:44%;animation-delay:2.4s">🧅</span><span style="left:54%;animation-delay:2.9s">🌶️</span><span style="left:36%;animation-delay:3.4s">🌽</span></div>
+      <div class="hc-bol"></div>
+      <div class="hc-vaso"><span class="liquido"></span></div>
+    </div>
+    <div class="hc-destello" aria-hidden="true"></div>
+    <div class="hc-escena">
+      <div class="hc-vale">
+        <p class="hc-arriba">★ Vale especial ★</p>
+        <h2 id="hector-h">Ceviche y chicha morada</h2>
+        <p class="hc-con">con <strong>Héctor</strong> en <strong>Lima, Perú</strong> 🇵🇪</p>
+        <p class="hc-sello">Vale para 1 comida</p>
+        <p id="hector-codigo" class="hc-codigo"></p>
+      </div>
+      <p class="hc-unico">Solo hay uno en toda la comunidad</p>
+      <div class="gala-acciones"><button type="button" id="hector-seguir" hidden>Continuar</button></div>
+    </div>
+    <canvas id="hector-lienzo" aria-hidden="true"></canvas>
+    <button type="button" id="hector-sonido" class="gala-sonido">🔊 Sonido</button>
+  </dialog>
+
+  <dialog id="pablo" class="pablo" aria-labelledby="pablo-h">
+    <p class="pb-intro" aria-hidden="true">Se está cocinando algo…</p>
+    <div class="pb-cocina" aria-hidden="true">
+      <span class="pb-olla">🍲</span>
+      <span class="pb-vapor a">☁️</span><span class="pb-vapor b">☁️</span><span class="pb-vapor c">☁️</span>
+      <div class="pb-chorro"></div>
+      <div class="pb-vaso"><span class="liquido"></span></div>
+    </div>
+    <div class="pb-destello" aria-hidden="true"></div>
+    <div class="pb-escena">
+      <div class="pb-comanda">
+        <p class="pb-arriba">👨‍🍳 Comanda especial</p>
+        <h2 id="pablo-h">Consultoría de 30 minutos</h2>
+        <p class="pb-con">con <strong>Pablo</strong>, chef de Asturias</p>
+        <p class="pb-sello">30 min</p>
+        <p id="pablo-codigo" class="pb-codigo"></p>
+      </div>
+      <p class="pb-unico">Solo hay una en toda la comunidad</p>
+      <div class="gala-acciones"><button type="button" id="pablo-seguir" hidden>Continuar</button></div>
+    </div>
+    <canvas id="pablo-lienzo" aria-hidden="true"></canvas>
+    <button type="button" id="pablo-sonido" class="gala-sonido">🔊 Sonido</button>
+  </dialog>
+
+  <dialog id="jennifer" class="jennifer" aria-labelledby="jennifer-h">
+    <p class="jn-intro" aria-hidden="true">Hallo! 👋</p>
+    <div class="jn-pizarra" aria-hidden="true">
+      <p class="tiza t1">Guten Tag!</p>
+      <p class="tiza t2">Danke schön</p>
+      <p class="tiza t3">Wunderbar!</p>
+    </div>
+    <div class="jn-bandera" aria-hidden="true"><span class="negro"></span><span class="rojo"></span><span class="oro"></span></div>
+    <div class="jn-escena">
+      <div class="jn-papel">
+        <div class="jn-franja" aria-hidden="true"><span></span><span></span><span></span></div>
+        <p class="jn-arriba">Deutschstunde</p>
+        <h2 id="jennifer-h">Clase de alemán</h2>
+        <p class="jn-con">con <strong>Jennifer</strong></p>
+        <p class="jn-sello">Sehr gut!</p>
+        <p id="jennifer-codigo" class="jn-codigo"></p>
+      </div>
+      <p class="jn-unico">Solo hay una en toda la comunidad</p>
+      <div class="gala-acciones"><button type="button" id="jennifer-seguir" hidden>Continuar</button></div>
+    </div>
+    <canvas id="jennifer-lienzo" aria-hidden="true"></canvas>
+    <button type="button" id="jennifer-sonido" class="gala-sonido">🔊 Sonido</button>
+  </dialog>
+
+  <dialog id="miguel" class="miguel" aria-labelledby="miguel-h">
+    <p class="mg-intro" aria-hidden="true">¿Quién tiene hambre? 🌮</p>
+    <div class="mg-cocina" aria-hidden="true"><div class="mg-papel"><span style="background:#ec4899;animation-delay:0.40s"></span><span style="background:#f59e0b;animation-delay:0.55s"></span><span style="background:#16a34a;animation-delay:0.70s"></span><span style="background:#3b82f6;animation-delay:0.85s"></span><span style="background:#ef4444;animation-delay:1.00s"></span><span style="background:#a855f7;animation-delay:1.15s"></span><span style="background:#f59e0b;animation-delay:1.30s"></span><span style="background:#16a34a;animation-delay:1.45s"></span><span style="background:#ec4899;animation-delay:1.60s"></span></div><div class="mg-trompo"><span class="pina">🍍</span></div><span class="mg-taco" style="--dx:-26vw;--dy:-16vh;animation-delay:3.3s">🌮</span><span class="mg-taco" style="--dx:24vw;--dy:-20vh;animation-delay:3.8s">🌮</span><span class="mg-taco" style="--dx:-12vw;--dy:-26vh;animation-delay:4.3s">🌮</span><span class="mg-taco" style="--dx:14vw;--dy:-12vh;animation-delay:4.8s">🌮</span></div>
+    <div class="mg-destello" aria-hidden="true"></div>
+    <div class="mg-escena">
+      <div class="mg-vale">
+        <div class="mg-franja" aria-hidden="true"><span></span><span></span><span></span></div>
+        <p class="mg-arriba">🌮 Invitación a cenar</p>
+        <h2 id="miguel-h">Cena de tacos al pastor</h2>
+        <p class="mg-con">en <strong>Ciudad de México</strong>, a cargo de <strong>Miguel Espinosa</strong></p>
+        <p class="mg-sello">¡Buen provecho!</p>
+        <p id="miguel-codigo" class="mg-codigo"></p>
+      </div>
+      <p class="mg-unico">Solo hay una en toda la comunidad</p>
+      <div class="gala-acciones"><button type="button" id="miguel-seguir" hidden>Continuar</button></div>
+    </div>
+    <canvas id="miguel-lienzo" aria-hidden="true"></canvas>
+    <button type="button" id="miguel-sonido" class="gala-sonido">🔊 Sonido</button>
+  </dialog>
+
+  <dialog id="henry" class="henry" aria-labelledby="henry-h">
+    <p class="he-intro" aria-hidden="true">Huele a café recién hecho…</p>
+    <div class="he-cocina" aria-hidden="true"><div class="he-granos"><span style="left:40%;animation-delay:1.2s">🫘</span><span style="left:55%;animation-delay:1.5s">🫘</span><span style="left:47%;animation-delay:1.8s">🫘</span><span style="left:60%;animation-delay:2.1s">🫘</span><span style="left:36%;animation-delay:2.4s">🫘</span><span style="left:52%;animation-delay:2.7s">🫘</span><span style="left:44%;animation-delay:3.0s">🫘</span><span style="left:58%;animation-delay:3.3s">🫘</span><span style="left:49%;animation-delay:3.6s">🫘</span><span style="left:38%;animation-delay:3.9s">🫘</span><span style="left:62%;animation-delay:4.2s">🫘</span><span style="left:50%;animation-delay:4.5s">🫘</span></div><span class="he-taza">☕</span><span class="he-vapor a">☁️</span><span class="he-vapor b">☁️</span><span class="he-vapor c">☁️</span></div>
+    <div class="he-destello" aria-hidden="true"></div>
+    <div class="he-escena">
+      <div class="he-vale">
+        <div class="he-franja" aria-hidden="true"><span></span><span></span><span></span></div>
+        <p class="he-arriba">☕ Directo de Colombia</p>
+        <h2 id="henry-h">1 kg de café colombiano</h2>
+        <p class="he-con">regalo de <strong>Henry</strong></p>
+        <p class="he-sello">100 % Colombia</p>
+        <p id="henry-codigo" class="he-codigo"></p>
+      </div>
+      <p class="he-unico">Solo hay uno en toda la comunidad</p>
+      <div class="gala-acciones"><button type="button" id="henry-seguir" hidden>Continuar</button></div>
+    </div>
+    <canvas id="henry-lienzo" aria-hidden="true"></canvas>
+    <button type="button" id="henry-sonido" class="gala-sonido">🔊 Sonido</button>
+  </dialog>
+
+  <dialog id="fernando" class="fernando" aria-labelledby="fernando-h">
+    <p class="fe-intro" aria-hidden="true">Pesca del día… 🎣</p>
+    <div class="fe-cocina" aria-hidden="true"><div class="fn-red"></div><span class="fn-camaron" style="left:14%;--dx:18vw;animation-delay:2.0s">🦐</span><span class="fn-camaron" style="left:78%;--dx:-20vw;animation-delay:2.5s">🦐</span><span class="fn-camaron" style="left:32%;--dx:14vw;animation-delay:3.0s">🦐</span><span class="fn-camaron" style="left:62%;--dx:-16vw;animation-delay:3.5s">🦐</span><span class="fn-camaron" style="left:46%;--dx:10vw;animation-delay:4.0s">🦐</span><span class="fn-camaron" style="left:24%;--dx:22vw;animation-delay:4.5s">🦐</span><span class="fn-camaron" style="left:70%;--dx:-12vw;animation-delay:5.0s">🦐</span><div class="fn-olas"><span class="a"></span><span class="b"></span></div></div>
+    <div class="fe-destello" aria-hidden="true"></div>
+    <div class="fe-escena">
+      <div class="fe-vale">
+        <div class="fe-franja" aria-hidden="true"><span></span><span></span><span></span></div>
+        <p class="fe-arriba">🦐 Del Golfo de México</p>
+        <h2 id="fernando-h">3 kg de camarones de Tampico</h2>
+        <p class="fe-con"><strong>Tampico, Tamaulipas</strong> · de <strong>Fernando</strong></p>
+        <p class="fe-sello">¡Fresquecitos!</p>
+        <p id="fernando-codigo" class="fe-codigo"></p>
+      </div>
+      <p class="fe-unico">Solo hay uno en toda la comunidad</p>
+      <div class="gala-acciones"><button type="button" id="fernando-seguir" hidden>Continuar</button></div>
+    </div>
+    <canvas id="fernando-lienzo" aria-hidden="true"></canvas>
+    <button type="button" id="fernando-sonido" class="gala-sonido">🔊 Sonido</button>
+  </dialog>
+
+  <dialog id="gaby" class="gaby" aria-labelledby="gaby-h">
+    <p class="gb-intro" aria-hidden="true">Prepara la maleta… 🧳</p>
+    <div class="gb-cocina" aria-hidden="true">
+      <span class="gb-mundo">🌍</span>
+      <span class="gb-avion">✈️</span>
+      <div class="gb-banderas"><span style="left:12%;top:62%;animation-delay:3.2s">🇲🇽</span><span style="left:26%;top:40%;animation-delay:3.5s">🇨🇴</span><span style="left:18%;top:78%;animation-delay:3.8s">🇦🇷</span><span style="left:40%;top:70%;animation-delay:4.1s">🇨🇱</span><span style="left:60%;top:44%;animation-delay:4.4s">🇵🇦</span><span style="left:76%;top:66%;animation-delay:4.7s">🇪🇸</span><span style="left:86%;top:40%;animation-delay:5.0s">🇫🇷</span><span style="left:70%;top:22%;animation-delay:5.3s">🇬🇧</span></div>
+    </div>
+    <div class="gb-destello" aria-hidden="true"></div>
+    <div class="gb-escena">
+      <div class="gb-pase">
+        <div class="gb-principal">
+          <p class="gb-arriba">✈️ Tarjeta de embarque</p>
+          <h2 id="gaby-h">Experiencia turística para 2</h2>
+          <p class="gb-con">En la ciudad que tú elijas<br><span class="gb-paises">🇲🇽 🇨🇴 🇦🇷 🇨🇱 🇵🇦 🇪🇸 🇫🇷 🇬🇧</span></p>
+          <p id="gaby-codigo" class="gb-codigo"></p>
+        </div>
+        <div class="gb-talon"><p class="gb-sello">12 meses</p><p class="gb-pax">para disfrutarla</p></div>
+      </div>
+      <p class="gb-unico">Regalo de Gaby · VAS Travel</p>
+      <div class="gala-acciones"><button type="button" id="gaby-seguir" hidden>Continuar</button></div>
+    </div>
+    <canvas id="gaby-lienzo" aria-hidden="true"></canvas>
+    <button type="button" id="gaby-sonido" class="gala-sonido">🔊 Sonido</button>
+  </dialog>
+
   <script src="sonido.js"></script>
   <script src="billete.js"></script>
   <script src="plata.js"></script>
@@ -376,6 +586,15 @@
   <script src="rumbo.js"></script>
   <script src="cupon.js"></script>
   <script src="hackathon.js"></script>
+  <script src="silvia.js"></script>
+  <script src="ixaso.js"></script>
+  <script src="hector.js"></script>
+  <script src="pablo.js"></script>
+  <script src="jennifer.js"></script>
+  <script src="miguel.js"></script>
+  <script src="henry.js"></script>
+  <script src="fernando.js"></script>
+  <script src="gaby.js"></script>
   <script src="calendario.js"></script>
 </body>
 </html>
