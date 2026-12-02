@@ -399,6 +399,10 @@
       doradoEncontrado = datos.dorado_encontrado;
       premioFinal = datos.premio_final;
       pintar();
+      // Antes de un premio nuevo, unos segundos para preparar el móvil y grabar la reacción.
+      const hayPremio = datos.codigo_dorado || datos.codigo_foco || datos.codigo_curso || datos.codigo_mes
+        || datos.codigo_rumbo || datos.codigo_plata || datos.extra || datos.premio_final;
+      if (esNueva && hayPremio) await prepararMovil();
       // La primera vez la celebración se ve entera; al repetirla se puede saltar.
       if (datos.codigo_dorado) {
         await celebrarBilleteDorado(datos.codigo_dorado, { saltable: !esNueva });

@@ -634,6 +634,31 @@
     <button type="button" id="musica-sonido" class="gala-sonido">🔊 Sonido</button>
   </dialog>
 
+  <dialog id="prepara" class="prepara" aria-labelledby="prepara-h">
+    <div class="pp-halo" aria-hidden="true"></div>
+    <div class="pp-brillo" aria-hidden="true"></div>
+    <div class="pp-visor" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <p class="pp-rec" aria-hidden="true"><i></i>REC</p>
+    <div class="pp-flash" aria-hidden="true"></div>
+    <div class="pp-escena">
+      <p class="pp-arriba">Un momento</p>
+      <h2 id="prepara-h">Prepara tu móvil</h2>
+      <p class="pp-texto">Prepara el móvil para hacer un <strong>vídeo</strong>, una <strong>captura de pantalla</strong> o una <strong>foto</strong>.</p>
+      <ul class="pp-opciones" aria-hidden="true"><li>🎥 Vídeo</li><li>📱 Captura</li><li>📷 Foto</li></ul>
+      <p class="pp-destino">Y envíalo al grupo <strong>Zona VIP</strong> de <strong>Los Amigos de Pau</strong> 💬</p>
+      <div class="pp-aro">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <defs><linearGradient id="pp-oro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".55" stop-color="#e9c46a"/><stop offset="1" stop-color="#b8862f"/></linearGradient></defs>
+          <circle class="pp-pista" cx="60" cy="60" r="54"/>
+          <circle class="pp-progreso" cx="60" cy="60" r="54" pathLength="100"/>
+        </svg>
+        <span id="prepara-numero" class="pp-numero"></span>
+      </div>
+      <div class="gala-acciones"><button type="button" id="prepara-listo" hidden>Estoy listo</button></div>
+    </div>
+    <button type="button" id="prepara-sonido" class="gala-sonido">🔊 Sonido</button>
+  </dialog>
+
   <script src="sonido.js"></script>
   <script src="billete.js"></script>
   <script src="plata.js"></script>
@@ -654,6 +679,7 @@
   <script src="gaby.js"></script>
   <script src="michelle.js"></script>
   <script src="musica.js"></script>
+  <script src="prepara.js"></script>
   <script src="calendario.js"></script>
 </body>
 </html>
